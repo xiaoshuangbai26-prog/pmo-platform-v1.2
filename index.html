@@ -1,0 +1,2944 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>地产项目 PMO 一体化管理平台｜业务原型 V1.2</title>
+<style>
+
+:root{--bg:#f4f6fa;--nav:#111d32;--navlight:#1e314e;--ink:#19283b;--sub:#617087;--teal:#078b83;--mint:#e4f6f1;--warn:#c9840f;--red:#d44e4e;--line:#e4e9ef;--white:#fff;--blue:#2d69bd;--radius:13px}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:13px}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #2aaea4;outline-offset:2px}.app{display:flex;min-height:100vh}.sidebar{width:240px;background:var(--nav);color:#d7e1ef;position:sticky;top:0;height:100vh;flex-shrink:0;display:flex;flex-direction:column}.brand{padding:25px 22px 20px;line-height:1.35;border-bottom:1px solid #314058}.brand .mini{font-size:11px;letter-spacing:2px;color:#6fc9c0;font-weight:700}.brand strong{display:block;color:#fff;font-size:18px;margin:8px 0 5px}.brand small{color:#9cabc1;font-size:11px}.nav{padding:15px 12px;display:grid;gap:5px}.nav button{background:transparent;border:0;color:#adbed1;padding:12px 12px;text-align:left;border-radius:9px;display:flex;align-items:center;gap:12px}.nav button:hover{background:#1e2d46;color:#fff}.nav button.active{background:#1b4256;color:#e3fffa;border-left:3px solid #44c8b5}.nav .sym{font-size:17px;width:20px;text-align:center}.sidebar-foot{margin-top:auto;padding:16px 19px;border-top:1px solid #314058;font-size:11px;color:#9aadc1;line-height:1.7}.main{flex:1;min-width:0}.topbar{display:flex;align-items:center;gap:14px;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line);padding:15px 29px;position:sticky;top:0;z-index:5}.topbar-left{display:flex;align-items:center;gap:13px;flex-wrap:wrap}.topbar h1{font-size:18px;margin:0;font-weight:750;letter-spacing:.2px}.content{padding:26px 29px 60px;max-width:1600px;margin:auto}.projectSelect{border:1px solid var(--line);border-radius:8px;background:#f8fafc;color:#233249;min-width:205px;padding:8px 11px}.kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.8px;color:var(--teal);font-weight:750}.page-intro{margin-bottom:19px}.page-intro h2{font-size:22px;margin:5px 0 8px}.page-intro p{color:var(--sub);margin:0;line-height:1.75}.demo{display:inline-block;color:#895509;background:#fff4d9;border:1px solid #f4d8a0;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:700}.btn{border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:8px;color:#27364e;font-weight:600}.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}.btn.dark{background:#1b3557;color:#fff;border-color:#1b3557}.btn.small{padding:5px 9px;font-size:11px}.btn.subtle{background:#f5f8fb}.btn.danger{color:#b73535;border-color:#f0c1c1}.btn:hover{filter:brightness(.975)}.buttons{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 9px rgba(24,46,65,.025)}.metric{padding:17px 19px;border-top:3px solid transparent}.metric:first-child{border-top-color:var(--teal)}.metric:nth-child(2){border-top-color:var(--blue)}.metric:nth-child(3){border-top-color:var(--warn)}.metric:nth-child(4){border-top-color:var(--red)}.metric .name{font-size:12px;color:var(--sub)}.metric .num{font-size:30px;font-weight:760;margin:7px 0 5px}.metric .extra{font-size:11px;color:var(--sub)}.section{margin-top:19px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 11px;gap:12px;flex-wrap:wrap}.section-head h3{margin:0;font-size:15px}.section-head p{margin:4px 0 0;color:var(--sub);font-size:12px}.panel{padding:17px 19px}.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:15px}.stage-grid{display:grid;grid-template-columns:repeat(8,minmax(100px,1fr));gap:7px;overflow-x:auto;padding-bottom:4px}.stage{border:1px solid #d8e4ed;background:#f9fbfe;border-radius:9px;padding:10px 9px;text-align:left;min-width:95px}.stage.active{background:#e6f5f4;border-color:var(--teal)}.stage strong{display:block;font-size:12px}.stage small{font-size:10px;color:var(--sub);display:block;margin:3px 0}.stage .bar{height:5px;border-radius:10px;background:#e0e7ef;overflow:hidden;margin-top:9px}.stage .bar span{height:100%;display:block;background:var(--teal)}.stage .n{font-size:11px;font-weight:700;color:var(--teal);margin-top:7px}.tag{display:inline-block;padding:3px 7px;border-radius:5px;font-size:11px;white-space:nowrap;background:#edf1f6;color:#546477}.tag.critical{background:#ffecec;color:#b83f3f}.tag.warning{background:#fff2dd;color:#9b670e}.tag.ok{background:#e4f7ef;color:#117b57}.tag.info{background:#eaf1ff;color:#315f9e}.muted{color:var(--sub)}.small{font-size:11px}.tablebox{overflow:auto;border-radius:11px;border:1px solid var(--line);background:#fff}.table{border-collapse:collapse;width:100%;min-width:830px}.table th{font-size:11px;color:#53627b;text-align:left;background:#f6f8fb;padding:12px 13px;border-bottom:1px solid var(--line);white-space:nowrap}.table td{padding:12px 13px;border-bottom:1px solid #eef1f5;vertical-align:middle}.table tr:last-child td{border-bottom:0}.table tr:hover td{background:#fcfefe}.table .ellipsis{max-width:270px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.field{border:1px solid #d9e0e9;padding:9px 10px;border-radius:8px;background:#fff;min-width:110px}.field.search{min-width:230px}.notice{background:#f0f7fc;border-left:3px solid var(--blue);padding:12px 14px;border-radius:7px;line-height:1.8;color:#38526d}.warning-box{background:#fff8e9;border-left:3px solid var(--warn);padding:12px 14px;border-radius:7px;line-height:1.8;color:#66512b}.listline{border-bottom:1px solid var(--line);padding:11px 0;line-height:1.65}.listline:last-child{border:0}.listline strong{display:block;margin-bottom:4px}.pillgroup{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.pill{padding:5px 9px;background:#f0f3f7;color:#526074;border-radius:7px;font-size:11px}.lane{display:grid;grid-template-columns:110px repeat(8,minmax(130px,1fr));gap:5px;min-width:1180px}.lane>.heading{font-size:11px;background:#203953;color:#fff;padding:11px 8px;border-radius:5px;line-height:1.55}.lane>.line-name{background:#e9f1f6;border-radius:5px;padding:10px 8px;font-size:11px;font-weight:700}.lane>.lane-cell{min-height:52px;padding:7px;background:#fff;border:1px solid var(--line);border-radius:5px;color:#4a5b6f;font-size:10px;line-height:1.55}.mini-node{display:block;padding:4px 5px;margin-bottom:3px;background:#edf7f5;border:0;border-radius:4px;width:100%;text-align:left;color:inherit;cursor:pointer;font:inherit}
+.mini-node:hover{background:#d8efe9}
+.mini-node.is-overdue{background:#fdecec}
+.mini-node.is-warn{background:#fff4e0}
+.mini-node.is-done{background:#eef3f0;color:#7b8a92}.meeting-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.meeting{padding:14px 16px}.meeting .mtitle{font-size:14px;font-weight:750;line-height:1.5;margin:8px 0}.meeting p{margin:7px 0;color:#536379;line-height:1.6}.meeting-footer{margin-top:13px;border-top:1px solid var(--line);padding-top:11px;display:flex;justify-content:space-between;align-items:center;gap:7px}.score{font-size:28px;font-weight:790;color:var(--teal)}.score-track{height:9px;background:#e6ebf0;border-radius:10px;overflow:hidden;margin:7px 0}.score-track span{display:block;height:100%;background:#168f84}.modalBackdrop{position:fixed;inset:0;background:rgba(9,21,38,.52);display:flex;align-items:center;justify-content:center;padding:20px;z-index:30}.modal{width:min(640px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:14px;box-shadow:0 25px 80px #0a1c344d}.modal .mh{padding:17px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}.modal h3{margin:0;font-size:17px}.modal .mb{padding:20px 21px}.modal .foot{border-top:1px solid var(--line);padding:13px 21px;display:flex;justify-content:flex-end;gap:8px}.formrow{margin:12px 0}.formrow label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.formrow input,.formrow select,.formrow textarea{width:100%;padding:10px 11px;background:#fcfdff;border:1px solid #dce3eb;border-radius:8px}.formrow textarea{resize:vertical;min-height:78px}.help{font-size:11px;color:var(--sub);line-height:1.7}.role{font-size:11px;color:#738198;display:flex;align-items:center;gap:6px}.role select{border:1px solid var(--line);border-radius:7px;padding:6px 5px;max-width:140px;color:#3d4e64}.empty{text-align:center;color:#7a8797;padding:40px}.toast{position:fixed;right:22px;bottom:20px;background:#173b4f;color:#fff;padding:13px 17px;border-radius:9px;z-index:50;box-shadow:0 5px 20px #182a4444}.rowlinks{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.layout3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.timeline{border-left:2px solid #b9dcd6;padding-left:17px}.timeline>div{padding:0 0 17px;position:relative}.timeline>div:before{content:'';position:absolute;left:-22px;top:4px;height:8px;width:8px;border-radius:50%;background:var(--teal)}.kbd{font-family:ui-monospace,Consolas,monospace;background:#edf2f7;padding:2px 5px;border-radius:4px}.disclaimer{margin-top:30px;color:#8090a3;font-size:11px;line-height:1.75}.hidden{display:none!important}@media(max-width:1200px){.meeting-grid,.layout3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}/* V1.2 narrow-screen layout: labeled nav, stacked stage rail, card tables */
+.nav-toggle{display:none;border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:8px;color:#27364e;font-weight:700;min-height:40px;white-space:nowrap}
+.mobile-nav{display:none}
+.sidebar-backdrop{display:none}
+.rail-mobile{display:none}
+.rail-matrix{overflow:auto}
+.table-scroll-hint{display:none;margin:0 0 8px;font-size:11px;color:var(--sub)}
+@media(max-width:800px){
+  .meeting-grid,.layout3{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .content{padding:18px 14px}
+  .topbar{padding:13px;position:relative}
+  .topbar-left{gap:7px}
+  .topbar h1{font-size:15px}
+  .projectSelect{min-width:100px;max-width:200px}
+  .role{width:100%;flex-direction:row;align-items:center}
+  .role select{max-width:160px}
+  .metric .num{font-size:25px}
+  .nav-toggle{display:inline-flex;align-items:center;gap:6px}
+  .mobile-nav{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}
+  .mobile-nav button{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:#f5f8fb;color:#27364e;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600;min-height:40px}
+  .mobile-nav button.active{background:#1b4256;color:#e3fffa;border-color:#1b4256}
+  .sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(10,16,28,.46);z-index:30;border:0;padding:0;margin:0;width:100%;height:100%}
+  .app.nav-open .sidebar-backdrop{display:block}
+  .sidebar{position:fixed;left:0;top:0;width:min(280px,88vw);height:100vh;z-index:40;transform:translateX(-105%);transition:transform .2s ease;box-shadow:none}
+  .app.nav-open .sidebar{transform:translateX(0);box-shadow:8px 0 32px rgba(8,16,28,.35)}
+  .brand{padding:25px 22px 20px;text-align:left}
+  .brand strong{font-size:18px;display:block}
+  .brand .mini,.brand small,.sidebar-foot,.nav .label{display:revert}
+  .nav{padding:15px 12px}
+  .nav button{justify-content:flex-start;padding:12px 12px;min-height:45px;text-align:left}
+  .stage-grid{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+  .stage{min-width:0}
+  .table-scroll-hint{display:block}
+  .tablebox{overflow:visible;border:0;background:transparent}
+  .table{min-width:0}
+  .table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .table tbody tr{display:block;background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:10px;padding:8px 12px;box-shadow:0 2px 9px rgba(24,46,65,.025)}
+  .table td{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;width:100%;border-bottom:1px solid #eef1f5;padding:8px 0;white-space:normal}
+  .table td:last-child{border-bottom:0}
+  .table tr:hover td{background:transparent}
+  .table td::before{content:attr(data-col);flex:0 0 76px;font-size:11px;color:#53627b;font-weight:700;line-height:1.5}
+  .table .ellipsis{max-width:none;white-space:normal}
+  .rail-matrix{display:none}
+  .rail-mobile{display:block}
+  .rail-phase-picker{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+  .rail-phase-picker .stage{min-width:calc(50% - 7px);flex:1 1 calc(50% - 7px)}
+  .rail-lane-card{display:grid;grid-template-columns:88px minmax(0,1fr);gap:6px;margin-bottom:6px}
+}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.metric{padding:13px 11px}.metric .num{font-size:22px}.content{padding:14px 10px}.topbar{display:block}.role{margin-top:10px}.topbar h1{font-size:14px}.modalBackdrop{padding:8px}.rail-lane-card{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+"use strict";
+const TEMPLATE = {
+  phases: [
+    ["A", "投拓筛选", "可研/前策"],
+    ["B", "投资决策", "决策/获取"],
+    ["C", "定位启动", "目标/定位"],
+    ["D", "方案报建", "设计/成本/招采"],
+    ["E", "开工基础", "许可/基础"],
+    ["F", "展示首开", "预售/定价"],
+    ["G", "主体履约", "建设/中期"],
+    ["H", "交付后评", "竣备/交付"],
+  ],
+  lanes: [
+    "投资/客研",
+    "产品/设计",
+    "开发/报建",
+    "成本/招采",
+    "工程/施工",
+    "营销/展示",
+    "客关/交付",
+    "PMO/运营",
+  ],
+  types: [
+    "经营/投资决策",
+    "产品/技术评审",
+    "阶段启动/实施",
+    "经营复盘/风控",
+    "交付/项目后评",
+  ],
+  meetings: [
+    {
+      id: "M01",
+      phase: "A",
+      type: "经营/投资决策",
+      name: "投资立项与筛选会",
+      source_rows: [4],
+      source_names: "投资立项会",
+      action: "保留·重命名",
+      trigger: "投资筛选形成意向项目",
+      inputs: "项目初步可研/投资筛选资料",
+      decision: "继续研究/退出；明确下一步任务",
+      outputs: "会议纪要、下一步研究任务",
+      approver: "投资管理负责人",
+      owner: "投资部门",
+      required: "必要",
+      note: "立项是否继续跟进",
+      minutes: "会后2个工作日（原会议卡片已有口径；新增会议为建议）",
+      followup:
+        "重大决议形成责任人、截止日、验收凭证；方案调整参考原资料7日期限（适用时）",
+      plan_rows: [4, 7],
+      plan_names: "立项会；项目可行性研究报告",
+    },
+    {
+      id: "M02",
+      phase: "A",
+      type: "经营/投资决策",
+      name: "前策投入授权会",
+      source_rows: [5],
+      source_names: "投资前策会",
+      action: "保留·改为条件触发",
+      trigger: "拟产生地勘/强排等前期投入前",
+      inputs: "可研更新、前期费用预算、授权依据",
+      decision: "批准/驳回前期投入额度与用途",
+      outputs: "前期费用审批件、会议纪要",
+      approver: "投资授权层",
+      owner: "投资部门",
+      required: "按需",
+      note: "原会前期投入决策，不能与立项默认混为一谈",
+      minutes: "会后2个工作日（原会议卡片已有口径；新增会议为建议）",
+      followup:
+        "重大决议形成责任人、截止日、验收凭证；方案调整参考原资料7日期限（适用时）",
+      plan_rows: [7],
+      plan_names: "项目可行性研究报告",
+    },
+    {
+      id: "M03",
+      phase: "A",
+      type: "经营/投资决策",
+      name: "投资决策预审会",
+      source_rows: [6],
+      source_names: "投资决策预审会",
+      action: "保留·设质量闸",
+      trigger: "正式投资决策提交前",
+      inputs: "投资预审报告、方案指标、成本税筹和资金测算",
+      decision: "退回完善/同意上会",
+      outputs: "预审意见、待补充资料清单",
+      approver: "投资管理负责人",
+      owner: "投资部门牵头各专业",
+      required: "必要",
+      note: "原资料会后7日内调整并审批",
+      minutes: "会后2个工作日（原会议卡片已有口径；新增会议为建议）",
+      followup:
+        "重大决议形成责任人、截止日、验收凭证；方案调整参考原资料7日期限（适用时）",
+      plan_rows: [8, 54],
+      plan_names: "初审会；项目目标成本（方案版）",
+    },
+    {
+      id: "M04",
+      phase: "B",
+      type: "经营/投资决策",
+      name: "投资决策会",
+      source_rows: [7],
+      source_names: "投资决策会",
+      action: "保留·决策闸门",
+      trigger: "获取土地/项目决策前",
+      inputs: "最终可研、经济测算、风险清单、资金方案",
+      decision: "获取/放弃/附条件获取",
+      outputs: "最终投资决策报告、决议",
+      approver: "董事会/授权投决层",
+      owner: "投资部门",
+      required: "必要",
+      note: "投资最终授权，不得用例会替代",
+      minutes: "会后2个工作日（原会议卡片已有口径；新增会议为建议）",
+      followup:
+        "重大决议形成责任人、截止日、验收凭证；方案调整参考原资料7日期限（适用时）",
+      plan_rows: [12, 46],
+      plan_names: "决策会；土地/项目获取",
+    },
+    {
+      id: "M05",
+      phase: "C",
+      type: "产品/技术评审",
+      name: "项目定位复核会",
+      source_rows: [8],
+      source_names: "项目定位复核会",
+      action: "保留",
+      trigger: "设计方案深化前",
+      inputs: "客户研究、产品定位、市场和竞品分析",
+      decision: "客群、定位、产品策略确认",
+      outputs: "项目定位报告、纪要",
+      approver: "产品/经营授权层",
+      owner: "客研牵头设计营销",
+      required: "必要",
+      note: "原资料要求会后7日内完成定位调整及审批",
+      minutes: "会后2个工作日（原会议卡片已有口径；新增会议为建议）",
+      followup:
+        "重大决议形成责任人、截止日、验收凭证；方案调整参考原资料7日期限（适用时）",
+      plan_rows: [13, 19, 25],
+      plan_names: "定位确定；户型配比、户型图确定；项目设计方案定案会",
+    },
+    {
+      id: "M06",
+      phase: "C",
+      type: "阶段启动/实施",
+      name: "项目启动会",
+      source_rows: [9],
+      source_names: "项目启动会",
+      action: "保留·目标锁定",
+      trigger: "投资获取及开发边界明确后",
+      inputs: "全景计划草案、经营目标、成本与资金计划",
+      decision: "经营目标、开发策略、责任边界",
+      outputs: "项目启动报告、基准版计划",
+      approver: "经营/运营授权层",
+      owner: "PMO/运营协调各专业",
+      required: "必要",
+      note: "签订经营目标责任及阶段基线建议新增",
+      minutes: "会后2个工作日（原会议卡片已有口径；新增会议为建议）",
+      followup:
+        "重大决议形成责任人、截止日、验收凭证；方案调整参考原资料7日期限（适用时）",
+      plan_rows: [36, 63],
+      plan_names: "项目总控开发计划；启动会",
+    },
+    {
+      id: "M07",
+      phase: "D",
+      type: "产品/技术评审",
+      name: "展示区/首开区及样板房方案审定会",
+      source_rows: [10, 12],
+      source_names:
+        "确定展示区园林及建筑方案、首开区建筑方案；确定样板房室内设计方案",
+      action: "合并为专题包",
+      trigger: "展示区/首开区与样板房方案拟定稿时",
+      inputs: "建筑/园林/装修方案、成本测算、展示计划",
+      decision: "各专业方案批准与关键修改事项",
+      outputs: "方案审批件、设计定版记录",
+      approver: "设计品质授权层",
+      owner: "设计牵头成本营销装饰",
+      required: "按需",
+      note: "原两场独立会议合并为一套议题，涉重大方案仍可拆开",
+      minutes: "会后2个工作日（原会议卡片已有口径；新增会议为建议）",
+      followup:
+        "重大决议形成责任人、截止日、验收凭证；方案调整参考原资料7日期限（适用时）",
+      plan_rows: [81, 82, 83, 89, 90, 91],
+      plan_names:
+        "景观方案（展示区）；营销中心精装修方案（展示区）；样板房精装修方案（展示区）；样板房精装修施工图（展示区）；景观施工图（展示区）；营销中心精装修施工图（展示区）",
+    },
+    {
+      id: "M08",
+      phase: "D",
+      type: "经营/投资决策",
+      name: "项目实施决策会",
+      source_rows: [11],
+      source_names: "项目实施决策会",
+      action: "保留·实施闸门",
+      trigger: "规划方案/实施边界基本成熟时",
+      inputs: "实施方案、目标成本、招采、工程和报建路径",
+      decision: "实施方案、资源、节点及风险应对",
+      outputs: "实施方案、会议决议",
+      approver: "经营/实施授权层",
+      owner: "PMO/运营牵头",
+      required: "必要",
+      note: "原项目实施决策会",
+      minutes: "会后2个工作日（原会议卡片已有口径；新增会议为建议）",
+      followup:
+        "重大决议形成责任人、截止日、验收凭证；方案调整参考原资料7日期限（适用时）",
+      plan_rows: [78, 85, 93],
+      plan_names: "总包单位定标；项目目标成本（施工图版）；实施会",
+    },
+    {
+      id: "M09",
+      phase: "D",
+      type: "产品/技术评审",
+      name: "施工图联合会审",
+      source_rows: [],
+      source_names: "施工图内部联合审查、施工图图纸会审（计划行86/87）",
+      action: "计划补齐",
+      trigger: "施工图定版且大规模施工前",
+      inputs: "施工图、各专业碰撞清单、设计交底资料",
+      decision: "图纸错漏碰缺、整改责任与时限",
+      outputs: "图纸会审纪要、问题闭环清单",
+      approver: "设计/工程负责人",
+      owner: "设计牵头工程成本等",
+      required: "必要",
+      note: "来源：全景计划86/87行；原会议卡片未单列",
+      minutes: "会后2个工作日（原会议卡片已有口径；新增会议为建议）",
+      followup:
+        "重大决议形成责任人、截止日、验收凭证；方案调整参考原资料7日期限（适用时）",
+      plan_rows: [86, 87, 108],
+      plan_names: "施工图内部联合审查；施工图图纸会审；全套施工图",
+    },
+    {
+      id: "M10",
+      phase: "E",
+      type: "阶段启动/实施",
+      name: "开工条件核查会",
+      source_rows: [],
+      source_names: "开工会（计划行109）",
+      action: "计划补齐·开工闸门",
+      trigger: "施工前开工条件核验",
+      inputs: "法定许可条件、施工组织、总包招采、安全准备",
+      decision: "开工条件合格/整改或不得开工",
+      outputs: "开工会决议、开工条件核对表",
+      approver: "项目负责人/工程负责人",
+      owner: "工程牵头报建/成本/运营",
+      required: "必要",
+      note: "来源：全景计划109行；法定开工条件不可被会议替代",
+      minutes: "会后2个工作日（原会议卡片已有口径；新增会议为建议）",
+      followup:
+        "重大决议形成责任人、截止日、验收凭证；方案调整参考原资料7日期限（适用时）",
+      plan_rows: [109, 111],
+      plan_names: "开工会；取得《施工许可证》",
+    },
+    {
+      id: "M11",
+      phase: "F",
+      type: "阶段启动/实施",
+      name: "开盘准备与风险评审会",
+      source_rows: [13],
+      source_names: "项目开盘会",
+      action: "保留·整合风险检查",
+      trigger: "预计首开前完成营销与交付风险核验",
+      inputs: "开盘策略、营销去化计划、交付及合规检查",
+      decision: "是否具备开盘条件、待整改事项",
+      outputs: "营销开盘方案、风险整改清单",
+      approver: "营销/经营授权层",
+      owner: "营销牵头运营客关",
+      required: "必要",
+      note: "吸收全景计划124行开放/开盘风险检查内容",
+      minutes: "会后2个工作日（原会议卡片已有口径；新增会议为建议）",
+      followup:
+        "重大决议形成责任人、截止日、验收凭证；方案调整参考原资料7日期限（适用时）",
+      plan_rows: [119, 124, 125, 131],
+      plan_names:
+        "展示区开放（售楼部+样板房）；开放/开盘风险检查专题会；开盘会；取得《商品房预售许可证》",
+    },
+    {
+      id: "M12",
+      phase: "F",
+      type: "经营/投资决策",
+      name: "定价决策会",
+      source_rows: [14],
+      source_names: "定价会",
+      action: "保留·保密",
+      trigger: "销售价格发布或调整前",
+      inputs: "分期定价建议、价格敏感性、利润及现金流测算",
+      decision: "定价与优惠授权",
+      outputs: "受控价格决策记录",
+      approver: "定价授权层",
+      owner: "营销/财务/经营",
+      required: "必要",
+      note: "原始资料标注机密；价格权限单独管理",
+      minutes: "会后2个工作日（原会议卡片已有口径；新增会议为建议）",
+      followup:
+        "重大决议形成责任人、截止日、验收凭证；方案调整参考原资料7日期限（适用时）",
+      plan_rows: [125, 126],
+      plan_names: "开盘会；价格备案",
+    },
+    {
+      id: "M13",
+      phase: "F",
+      type: "经营复盘/风控",
+      name: "首开后经营评估会",
+      source_rows: [15],
+      source_names: "开盘后评估会",
+      action: "保留·条件触发",
+      trigger: "首开后达到指定阈值或发生经营偏差",
+      inputs: "实际认购/去化/回款、竞品与价格",
+      decision: "是否调整营销节奏和定价策略",
+      outputs: "开盘复盘报告、调整决议",
+      approver: "经营授权层",
+      owner: "营销牵头经营分析",
+      required: "条件",
+      note: "原卡片阈值：去化<50%或>90%；应按实际制度复核",
+      minutes: "会后2个工作日（原会议卡片已有口径；新增会议为建议）",
+      followup:
+        "重大决议形成责任人、截止日、验收凭证；方案调整参考原资料7日期限（适用时）",
+      plan_rows: [132],
+      plan_names: "开盘",
+    },
+    {
+      id: "M14",
+      phase: "G",
+      type: "经营复盘/风控",
+      name: "项目中期经营检视会（停止点）",
+      source_rows: [16],
+      source_names: "项目中期会（停止点）",
+      action: "保留·经营停止点",
+      trigger: "建设中期或重大偏差触发",
+      inputs: "经营目标偏差、工程进度、成本、销售及现金流",
+      decision: "维持/调整/暂停、资源和目标校准",
+      outputs: "中期经营分析、纠偏清单",
+      approver: "经营授权层",
+      owner: "PMO/运营牵头",
+      required: "必要",
+      note: "原资料明确“停止点”，应保留授权边界",
+      minutes: "会后2个工作日（原会议卡片已有口径；新增会议为建议）",
+      followup:
+        "重大决议形成责任人、截止日、验收凭证；方案调整参考原资料7日期限（适用时）",
+      plan_rows: [134, 137],
+      plan_names: "主体结构封顶；中期会",
+    },
+    {
+      id: "M15",
+      phase: "H",
+      type: "交付/项目后评",
+      name: "交付实施及风险决策会",
+      source_rows: [17],
+      source_names: "交付实施会",
+      action: "保留·交付闸门",
+      trigger: "竣备与集中交付准备阶段",
+      inputs: "验收/整改、交房组织、客户风险与应急预案",
+      decision: "交付条件、资源、风险和应急措施",
+      outputs: "交付实施方案、专项整改清单",
+      approver: "客户/交付授权层",
+      owner: "客关牵头工程/运营",
+      required: "必要",
+      note: "项目模拟验收/交付风险整改为前置条件",
+      minutes: "会后2个工作日（原会议卡片已有口径；新增会议为建议）",
+      followup:
+        "重大决议形成责任人、截止日、验收凭证；方案调整参考原资料7日期限（适用时）",
+      plan_rows: [169, 171, 172, 173, 174],
+      plan_names: "竣工备案；模拟验收及整改；交房会；交付风险整改；集中交付",
+    },
+    {
+      id: "M16",
+      phase: "H",
+      type: "交付/项目后评",
+      name: "项目后评估会",
+      source_rows: [18],
+      source_names: "项目后评估会",
+      action: "保留·结案闸门",
+      trigger: "交付完成并形成关键经营/结算数据后",
+      inputs: "投资收益复盘、开发计划、成本、质量及客户反馈",
+      decision: "根因改善、经验固化、责任闭环",
+      outputs: "后评估报告、经验标准化事项",
+      approver: "经营授权层",
+      owner: "PMO/运营牵头各专业",
+      required: "必要",
+      note: "可与全景计划总结会对齐，结算完成时间单独处理",
+      minutes: "会后2个工作日（原会议卡片已有口径；新增会议为建议）",
+      followup:
+        "重大决议形成责任人、截止日、验收凭证；方案调整参考原资料7日期限（适用时）",
+      plan_rows: [175, 176],
+      plan_names: "房地产初始登记（大确权）；总结会",
+    },
+  ],
+  nodes: [
+    {
+      row: 4,
+      phase: "A",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "立项会",
+      srcspec: "投资",
+      lane: "投资/客研",
+      output: "立项报告",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第4行",
+    },
+    {
+      row: 7,
+      phase: "A",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "项目可行性研究报告",
+      srcspec: "投资",
+      lane: "投资/客研",
+      output: "成果文件",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第7行",
+    },
+    {
+      row: 8,
+      phase: "A",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "初审会",
+      srcspec: "投资",
+      lane: "投资/客研",
+      output: "汇报PPT及会议纪要",
+      duration: "15",
+      source: "全景计划模板·主项计划模板!第8行",
+    },
+    {
+      row: 12,
+      phase: "B",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "决策会",
+      srcspec: "投资",
+      lane: "投资/客研",
+      output: "会议纪要",
+      duration: "2",
+      source: "全景计划模板·主项计划模板!第12行",
+    },
+    {
+      row: 46,
+      phase: "B",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "土地/项目获取",
+      srcspec: "投资",
+      lane: "投资/客研",
+      output: "签订土地协议或土地摘牌",
+      duration: "1",
+      source: "全景计划模板·主项计划模板!第46行",
+    },
+    {
+      row: 54,
+      phase: "B",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "项目目标成本（方案版）",
+      srcspec: "成本",
+      lane: "成本/招采",
+      output: "项目目标成本审批通过",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第54行",
+    },
+    {
+      row: 13,
+      phase: "C",
+      tier: "闸门/关键",
+      source_tier: "关键",
+      name: "定位确定",
+      srcspec: "客研",
+      lane: "投资/客研",
+      output: "会议纪要",
+      duration: "35",
+      source: "全景计划模板·主项计划模板!第13行",
+    },
+    {
+      row: 19,
+      phase: "C",
+      tier: "闸门/关键",
+      source_tier: "关键",
+      name: "户型配比、户型图确定",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "会签记录",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第19行",
+    },
+    {
+      row: 22,
+      phase: "C",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "概念设计方案完成",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "概念设计方案",
+      duration: "5",
+      source: "全景计划模板·主项计划模板!第22行",
+    },
+    {
+      row: 23,
+      phase: "C",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "概念设计方案评审",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "概念设计方案定稿",
+      duration: "2",
+      source: "全景计划模板·主项计划模板!第23行",
+    },
+    {
+      row: 24,
+      phase: "C",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "规划设计方案评审会",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "规划设计方案",
+      duration: "2",
+      source: "全景计划模板·主项计划模板!第24行",
+    },
+    {
+      row: 25,
+      phase: "C",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "项目设计方案定案会",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "规划设计方案定稿及提资证明",
+      duration: "3",
+      source: "全景计划模板·主项计划模板!第25行",
+    },
+    {
+      row: 27,
+      phase: "C",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "总平规划设计方案完成",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "会签记录",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第27行",
+    },
+    {
+      row: 36,
+      phase: "C",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "项目总控开发计划",
+      srcspec: "运营",
+      lane: "PMO/运营",
+      output: "原表未列明",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第36行",
+    },
+    {
+      row: 63,
+      phase: "C",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "启动会",
+      srcspec: "运营",
+      lane: "PMO/运营",
+      output: "项目启动会汇报PPT、项目启动会会议纪要",
+      duration: "5",
+      source: "全景计划模板·主项计划模板!第63行",
+    },
+    {
+      row: 9,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "确定方案设计单位",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "中标通知书及盖章合同",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第9行",
+    },
+    {
+      row: 14,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "确定详勘单位",
+      srcspec: "成本",
+      lane: "成本/招采",
+      output: "中标通知书及盖章合同",
+      duration: "7",
+      source: "全景计划模板·主项计划模板!第14行",
+    },
+    {
+      row: 20,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "确定施工图设计单位",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "中标通知书及盖章合同",
+      duration: "5",
+      source: "全景计划模板·主项计划模板!第20行",
+    },
+    {
+      row: 32,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "详勘报告",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "详勘报告",
+      duration: "8",
+      source: "全景计划模板·主项计划模板!第32行",
+    },
+    {
+      row: 33,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "支护施工图",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "支护施工图",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第33行",
+    },
+    {
+      row: 34,
+      phase: "D",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "基础施工图",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "基础施工图",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第34行",
+    },
+    {
+      row: 35,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "土方单位定标",
+      srcspec: "成本",
+      lane: "成本/招采",
+      output: "中标通知书及盖章合同",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第35行",
+    },
+    {
+      row: 38,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "桩基单位定标",
+      srcspec: "成本",
+      lane: "成本/招采",
+      output: "中标通知书及盖章合同",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第38行",
+    },
+    {
+      row: 39,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "支护单位定标",
+      srcspec: "成本",
+      lane: "成本/招采",
+      output: "中标通知书及盖章合同",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第39行",
+    },
+    {
+      row: 41,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "监理单位定标",
+      srcspec: "成本",
+      lane: "成本/招采",
+      output: "中标通知书及盖章合同",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第41行",
+    },
+    {
+      row: 52,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "初步报建",
+      srcspec: "报建",
+      lane: "开发/报建",
+      output: "原表未列明",
+      duration: "5",
+      source: "全景计划模板·主项计划模板!第52行",
+    },
+    {
+      row: 53,
+      phase: "D",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "取得《建设用地规划许可证》",
+      srcspec: "报建",
+      lane: "开发/报建",
+      output: "取得《建设用地规划许可证》",
+      duration: "15",
+      source: "全景计划模板·主项计划模板!第53行",
+    },
+    {
+      row: 55,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "《用地批准书》",
+      srcspec: "报建",
+      lane: "开发/报建",
+      output: "取得《用地批准书》",
+      duration: "20",
+      source: "全景计划模板·主项计划模板!第55行",
+    },
+    {
+      row: 56,
+      phase: "D",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "规划方案批复",
+      srcspec: "报建",
+      lane: "开发/报建",
+      output: "规划设计方案定稿及提资证明",
+      duration: "20",
+      source: "全景计划模板·主项计划模板!第56行",
+    },
+    {
+      row: 57,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "基础与支护方案评审",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "基础与支护方案确定",
+      duration: "5",
+      source: "全景计划模板·主项计划模板!第57行",
+    },
+    {
+      row: 70,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "土方及基坑支护施工许可证（若有）",
+      srcspec: "报建",
+      lane: "开发/报建",
+      output: "土方及基坑支护施工许可证或批复文件",
+      duration: "5",
+      source: "全景计划模板·主项计划模板!第70行",
+    },
+    {
+      row: 71,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "桩基础施工许可证（若有）",
+      srcspec: "报建",
+      lane: "开发/报建",
+      output: "桩基础施工许可证或批复文件",
+      duration: "5",
+      source: "全景计划模板·主项计划模板!第71行",
+    },
+    {
+      row: 73,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "《国有土地使用权证》",
+      srcspec: "报建",
+      lane: "开发/报建",
+      output: "《国有土地使用权证》",
+      duration: "20",
+      source: "全景计划模板·主项计划模板!第73行",
+    },
+    {
+      row: 78,
+      phase: "D",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "总包单位定标",
+      srcspec: "成本",
+      lane: "成本/招采",
+      output: "总包单位中标通知书发放",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第78行",
+    },
+    {
+      row: 80,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "报建版施工图完成",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "原表未列明",
+      duration: "5",
+      source: "全景计划模板·主项计划模板!第80行",
+    },
+    {
+      row: 85,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "项目目标成本（施工图版）",
+      srcspec: "成本",
+      lane: "成本/招采",
+      output: "项目目标成本审批通过",
+      duration: "5",
+      source: "全景计划模板·主项计划模板!第85行",
+    },
+    {
+      row: 86,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "施工图内部联合审查",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "会议纪要",
+      duration: "3",
+      source: "全景计划模板·主项计划模板!第86行",
+    },
+    {
+      row: 93,
+      phase: "D",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "实施会",
+      srcspec: "运营",
+      lane: "PMO/运营",
+      output: "项目实施会汇报PPT、项目实施会会议纪要",
+      duration: "5",
+      source: "全景计划模板·主项计划模板!第93行",
+    },
+    {
+      row: 97,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "施工图审查单位确定",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "中标通知书及盖章合同",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第97行",
+    },
+    {
+      row: 98,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "展示区图纸联合审查",
+      srcspec: "设计/工程",
+      lane: "产品/设计",
+      output: "完成展示区图纸联合审查通过",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第98行",
+    },
+    {
+      row: 99,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "样板房精装图纸联合审查",
+      srcspec: "设计/工程",
+      lane: "产品/设计",
+      output: "完成样板房精装图纸联合审查通过",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第99行",
+    },
+    {
+      row: 102,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "施工图外审完成",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "取得施工图外部审查意见",
+      duration: "20",
+      source: "全景计划模板·主项计划模板!第102行",
+    },
+    {
+      row: 103,
+      phase: "D",
+      tier: "闸门/关键",
+      source_tier: "关键",
+      name: "取得《建设工程规划许可证》",
+      srcspec: "报建",
+      lane: "开发/报建",
+      output: "《建设工程规划许可证》",
+      duration: "25",
+      source: "全景计划模板·主项计划模板!第103行",
+    },
+    {
+      row: 105,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "人防设计审查",
+      srcspec: "报建",
+      lane: "开发/报建",
+      output: "取得人防审查意见书",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第105行",
+    },
+    {
+      row: 106,
+      phase: "D",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "消防设计审查",
+      srcspec: "报建",
+      lane: "开发/报建",
+      output: "取得消防审查批复",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第106行",
+    },
+    {
+      row: 108,
+      phase: "D",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "全套施工图",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "盖章蓝图",
+      duration: "35",
+      source: "全景计划模板·主项计划模板!第108行",
+    },
+    {
+      row: 45,
+      phase: "E",
+      tier: "闸门/关键",
+      source_tier: "关键",
+      name: "基础/土方开工",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "1",
+      source: "全景计划模板·主项计划模板!第45行",
+    },
+    {
+      row: 48,
+      phase: "E",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "临水临电",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第48行",
+    },
+    {
+      row: 76,
+      phase: "E",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "土方完成",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第76行",
+    },
+    {
+      row: 77,
+      phase: "E",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "支护工程完成",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第77行",
+    },
+    {
+      row: 100,
+      phase: "E",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "桩基施工完成",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "施工完成并取得检测报告",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第100行",
+    },
+    {
+      row: 104,
+      phase: "E",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "基础检测",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "检测报告",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第104行",
+    },
+    {
+      row: 109,
+      phase: "E",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "开工会",
+      srcspec: "运营",
+      lane: "PMO/运营",
+      output: "开工会汇报PPT、开工会会议纪要",
+      duration: "5",
+      source: "全景计划模板·主项计划模板!第109行",
+    },
+    {
+      row: 110,
+      phase: "E",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "主体结构施工至（±0.00）",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第110行",
+    },
+    {
+      row: 111,
+      phase: "E",
+      tier: "闸门/关键",
+      source_tier: "关键",
+      name: "取得《施工许可证》",
+      srcspec: "报建",
+      lane: "开发/报建",
+      output: "《施工许可证》",
+      duration: "20",
+      source: "全景计划模板·主项计划模板!第111行",
+    },
+    {
+      row: 67,
+      phase: "F",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "广告公司确定",
+      srcspec: "营销",
+      lane: "营销/展示",
+      output: "中标通知书及盖章合同",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第67行",
+    },
+    {
+      row: 81,
+      phase: "F",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "景观方案（展示区）",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "展示区景观方案",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第81行",
+    },
+    {
+      row: 82,
+      phase: "F",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "营销中心精装修方案（展示区）",
+      srcspec: "装饰",
+      lane: "营销/展示",
+      output: "营销中心精装修方案",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第82行",
+    },
+    {
+      row: 83,
+      phase: "F",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "样板房精装修方案（展示区）",
+      srcspec: "装饰",
+      lane: "营销/展示",
+      output: "样板房精装修方案",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第83行",
+    },
+    {
+      row: 89,
+      phase: "F",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "样板房精装修施工图（展示区）",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "样板房精装修施工图",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第89行",
+    },
+    {
+      row: 90,
+      phase: "F",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "景观施工图（展示区）",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "展示区景观施工图",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第90行",
+    },
+    {
+      row: 91,
+      phase: "F",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "营销中心精装修施工图（展示区）",
+      srcspec: "设计",
+      lane: "产品/设计",
+      output: "营销中心精装修施工图",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第91行",
+    },
+    {
+      row: 92,
+      phase: "F",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "代理公司确定",
+      srcspec: "营销",
+      lane: "营销/展示",
+      output: "原表未列明",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第92行",
+    },
+    {
+      row: 96,
+      phase: "F",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "营销全盘策划方案确定",
+      srcspec: "营销",
+      lane: "营销/展示",
+      output: "原表未列明",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第96行",
+    },
+    {
+      row: 117,
+      phase: "F",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "展示区移交精装修",
+      srcspec: "工程/装饰",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第117行",
+    },
+    {
+      row: 118,
+      phase: "F",
+      tier: "闸门/关键",
+      source_tier: "关键",
+      name: "主体结构达到预售条件",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "90",
+      source: "全景计划模板·主项计划模板!第118行",
+    },
+    {
+      row: 119,
+      phase: "F",
+      tier: "闸门/关键",
+      source_tier: "关键",
+      name: "展示区开放（售楼部+样板房）",
+      srcspec: "营销",
+      lane: "营销/展示",
+      output: "形象进度照片",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第119行",
+    },
+    {
+      row: 120,
+      phase: "F",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "预售测绘",
+      srcspec: "报建",
+      lane: "开发/报建",
+      output: "测绘报告",
+      duration: "40",
+      source: "全景计划模板·主项计划模板!第120行",
+    },
+    {
+      row: 121,
+      phase: "F",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "营销中心施工完成",
+      srcspec: "装饰",
+      lane: "营销/展示",
+      output: "形象进度照片",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第121行",
+    },
+    {
+      row: 122,
+      phase: "F",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "样板房施工完成",
+      srcspec: "装饰",
+      lane: "营销/展示",
+      output: "形象进度照片",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第122行",
+    },
+    {
+      row: 123,
+      phase: "F",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "景观施工完成",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第123行",
+    },
+    {
+      row: 124,
+      phase: "F",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "开放/开盘风险检查专题会",
+      srcspec: "客关",
+      lane: "客关/交付",
+      output: "会议纪要",
+      duration: "1",
+      source: "全景计划模板·主项计划模板!第124行",
+    },
+    {
+      row: 125,
+      phase: "F",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "开盘会",
+      srcspec: "营销",
+      lane: "营销/展示",
+      output: "项目开盘会汇报PPT、项目开盘会会议纪要",
+      duration: "5",
+      source: "全景计划模板·主项计划模板!第125行",
+    },
+    {
+      row: 126,
+      phase: "F",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "价格备案",
+      srcspec: "报建",
+      lane: "开发/报建",
+      output: "备案回执",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第126行",
+    },
+    {
+      row: 131,
+      phase: "F",
+      tier: "闸门/关键",
+      source_tier: "关键",
+      name: "取得《商品房预售许可证》",
+      srcspec: "报建",
+      lane: "开发/报建",
+      output: "《商品房预售许可证》",
+      duration: "5",
+      source: "全景计划模板·主项计划模板!第131行",
+    },
+    {
+      row: 132,
+      phase: "F",
+      tier: "闸门/关键",
+      source_tier: "关键",
+      name: "开盘",
+      srcspec: "营销",
+      lane: "营销/展示",
+      output: "形象进度照片",
+      duration: "1",
+      source: "全景计划模板·主项计划模板!第132行",
+    },
+    {
+      row: 133,
+      phase: "G",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "整层移交装饰样板点评",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "点评记录",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第133行",
+    },
+    {
+      row: 134,
+      phase: "G",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "主体结构封顶",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "180",
+      source: "全景计划模板·主项计划模板!第134行",
+    },
+    {
+      row: 135,
+      phase: "G",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "砌体、抹灰工程完成",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "90",
+      source: "全景计划模板·主项计划模板!第135行",
+    },
+    {
+      row: 137,
+      phase: "G",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "中期会",
+      srcspec: "运营",
+      lane: "PMO/运营",
+      output: "项目中期会汇报PPT、项目中期会会议纪要",
+      duration: "5",
+      source: "全景计划模板·主项计划模板!第137行",
+    },
+    {
+      row: 138,
+      phase: "G",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "外立面施工完成",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "120",
+      source: "全景计划模板·主项计划模板!第138行",
+    },
+    {
+      row: 139,
+      phase: "G",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "电梯安装工程完成",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "60",
+      source: "全景计划模板·主项计划模板!第139行",
+    },
+    {
+      row: 140,
+      phase: "G",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "大区装修单位定标",
+      srcspec: "装饰",
+      lane: "工程/施工",
+      output: "中标通知书及盖章合同",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第140行",
+    },
+    {
+      row: 143,
+      phase: "G",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "公区精装修完成",
+      srcspec: "工程/装饰",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "90",
+      source: "全景计划模板·主项计划模板!第143行",
+    },
+    {
+      row: 145,
+      phase: "G",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "市政配套工程完成",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "90",
+      source: "全景计划模板·主项计划模板!第145行",
+    },
+    {
+      row: 146,
+      phase: "G",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "给排水工程完成",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "90",
+      source: "全景计划模板·主项计划模板!第146行",
+    },
+    {
+      row: 147,
+      phase: "G",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "消防工程完成",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "90",
+      source: "全景计划模板·主项计划模板!第147行",
+    },
+    {
+      row: 148,
+      phase: "G",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "燃气工程完成",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "90",
+      source: "全景计划模板·主项计划模板!第148行",
+    },
+    {
+      row: 149,
+      phase: "G",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "智能化工程完成",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "90",
+      source: "全景计划模板·主项计划模板!第149行",
+    },
+    {
+      row: 150,
+      phase: "G",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "大区园林景观工程",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "60",
+      source: "全景计划模板·主项计划模板!第150行",
+    },
+    {
+      row: 151,
+      phase: "G",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "高低压配电接入（配电房）",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第151行",
+    },
+    {
+      row: 154,
+      phase: "G",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "规划验收",
+      srcspec: "报建",
+      lane: "开发/报建",
+      output: "《规划验收合格证》",
+      duration: "20",
+      source: "全景计划模板·主项计划模板!第154行",
+    },
+    {
+      row: 155,
+      phase: "G",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "永久水",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "通水证明",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第155行",
+    },
+    {
+      row: 156,
+      phase: "G",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "永久电",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "通电证明",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第156行",
+    },
+    {
+      row: 157,
+      phase: "G",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "电梯验收",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "取得电梯验收合格文件",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第157行",
+    },
+    {
+      row: 163,
+      phase: "G",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "消防验收",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "取得消防验收合格文件",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第163行",
+    },
+    {
+      row: 168,
+      phase: "G",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "档案验收",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "档案验收合格文件或回执",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第168行",
+    },
+    {
+      row: 170,
+      phase: "G",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "大区室内精装修施工",
+      srcspec: "工程/装饰",
+      lane: "工程/施工",
+      output: "形象进度照片",
+      duration: "150",
+      source: "全景计划模板·主项计划模板!第170行",
+    },
+    {
+      row: 169,
+      phase: "H",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "竣工备案",
+      srcspec: "报建",
+      lane: "开发/报建",
+      output: "《竣工备案证》",
+      duration: "30",
+      source: "全景计划模板·主项计划模板!第169行",
+    },
+    {
+      row: 171,
+      phase: "H",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "模拟验收及整改",
+      srcspec: "客关",
+      lane: "客关/交付",
+      output: "整改报告",
+      duration: "10",
+      source: "全景计划模板·主项计划模板!第171行",
+    },
+    {
+      row: 172,
+      phase: "H",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "交房会",
+      srcspec: "运营",
+      lane: "PMO/运营",
+      output: "项目交房会汇报PPT、项目交房会会议纪要",
+      duration: "5",
+      source: "全景计划模板·主项计划模板!第172行",
+    },
+    {
+      row: 173,
+      phase: "H",
+      tier: "二级支撑",
+      source_tier: "二级节点",
+      name: "交付风险整改",
+      srcspec: "工程",
+      lane: "工程/施工",
+      output: "整改报告",
+      duration: "60",
+      source: "全景计划模板·主项计划模板!第173行",
+    },
+    {
+      row: 174,
+      phase: "H",
+      tier: "闸门/关键",
+      source_tier: "关键",
+      name: "集中交付",
+      srcspec: "运营",
+      lane: "PMO/运营",
+      output: "形象进度照片",
+      duration: "1",
+      source: "全景计划模板·主项计划模板!第174行",
+    },
+    {
+      row: 175,
+      phase: "H",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "房地产初始登记（大确权）",
+      srcspec: "营销",
+      lane: "营销/展示",
+      output: "房地产初始登记完成",
+      duration: "360",
+      source: "全景计划模板·主项计划模板!第175行",
+    },
+    {
+      row: 176,
+      phase: "H",
+      tier: "一级里程碑",
+      source_tier: "一级节点",
+      name: "总结会",
+      srcspec: "运营",
+      lane: "PMO/运营",
+      output: "项目总结会汇报PPT、项目总结会会议纪要",
+      duration: "5",
+      source: "全景计划模板·主项计划模板!第176行",
+    },
+  ],
+};
+const KEY = "pmo_rail_platform_demo_v1_1_0";
+const LEGACY_KEY = "pmo_rail_platform_demo_v1";
+const ACTORS = [
+  {id:"ops", name:"李运营", role:"PMO负责人"},
+  {id:"pm", name:"张项目", role:"项目经理"},
+  {id:"design", name:"陈设计", role:"专业负责人"},
+  {id:"leader", name:"王总", role:"集团领导"},
+];
+const actor = () => ACTORS.find(x=>x.id===state.actorId) || ACTORS[0];
+const actorName = () => actor().name + "（" + actor().role + "）";
+const DAYS = { A: 12, B: 38, C: 77, D: 112, E: 150, F: 211, G: 302, H: 418 };
+const LANE_OWNER = {
+  "投资/客研": "投资负责人",
+  "产品/设计": "设计负责人",
+  "开发/报建": "开发报建负责人",
+  "成本/招采": "成本招采负责人",
+  "工程/施工": "工程负责人",
+  "营销/展示": "营销负责人",
+  "客关/交付": "客服负责人",
+  "PMO/运营": "运营经理",
+};
+const navs = [
+  ["dashboard", "◈", "管理驾驶舱"],
+  ["rail", "▤", "全周期轨道"],
+  ["plan", "☷", "计划节点"],
+  ["meeting", "▦", "会议决策"],
+  ["task", "☑", "决议任务"],
+  ["risk", "⚑", "风险预警"],
+  ["approval", "⇄", "变更与审批"],
+  ["performance", "◉", "绩效与制度"],
+  ["dependencies", "↗", "计划依赖"],
+  ["case", "▷", "3分钟演示"],
+  ["settings", "⚙", "配置与导出"],
+];
+const phaseMap = Object.fromEntries(TEMPLATE.phases.map((p) => [p[0], p[1]]));
+const $ = (q) => document.querySelector(q),
+  $$ = (q) => [...document.querySelectorAll(q)];
+function e(str) {
+  return String(str ?? "").replace(
+    /[&<>"']/g,
+    (s) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        s
+      ],
+  );
+}
+function dts(d) {
+  if (!d) return "";
+  const y = d instanceof Date ? d : new Date(d + "T12:00:00");
+  if (Number.isNaN(y.getTime())) return "";
+  return `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, "0")}-${String(y.getDate()).padStart(2, "0")}`;
+}
+function plus(base, days) {
+  let x = new Date((base || dts(new Date())) + "T12:00:00");
+  x.setDate(x.getDate() + days);
+  return dts(x);
+}
+function delta(a, b) {
+  let x = new Date(a + "T12:00:00"),
+    y = new Date(b + "T12:00:00");
+  return Math.round((x - y) / 86400000);
+}
+function now() {
+  return dts(new Date());
+}
+let demoOriginal=null,demoStep=0,language="zh",storageBlocked=false;
+let state = null,
+  view = "dashboard",
+  search = "",
+  phaseFilter = "",
+  laneFilter = "",
+  statusFilter = "",
+  railPhase = "A",
+  currentRole = "PMO负责人", taskFocus = "";
+function mkProject(name, start, id) {
+  const pid = id || "P" + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  const demo = id === "P001";
+  const nodes = TEMPLATE.nodes.map((n, i) => {
+    let base = plus(start, DAYS[n.phase] + (i % 6) * 4);
+    let status =
+      demo && ["A", "B"].includes(n.phase)
+        ? "已完成"
+        : demo && n.phase === "C" && i % 4 === 0
+          ? "已完成"
+          : demo && ["C", "D"].includes(n.phase) && i % 4 === 1
+            ? "进行中"
+            : "未开始";
+    if (demo && n.phase === "D" && i % 17 === 4) base = plus(now(), -6);
+    return {
+      id: pid + "-N" + n.row,
+      projectId: pid,
+      templateRow: n.row,
+      phase: n.phase,
+      name: n.name,
+      lane: n.lane,
+      tier: n.tier,
+      requiredOutput: n.output || "",
+      owner: LANE_OWNER[n.lane] || "项目负责人",
+      baseline: base,
+      originalBaseline: base,
+      baselineHistory: [],
+      forecast: status === "已完成" ? base : base,
+      actual: status === "已完成" ? plus(base, -1) : "",
+      status,
+      evidence: status === "已完成" ? "演示数据：已有节点成果验收" : "",
+      blocker: "",
+      source: n.source,
+    };
+  });
+  const meetings = TEMPLATE.meetings.map((m, i) => ({
+    id: pid + "-" + m.id,
+    projectId: pid,
+    templateId: m.id,
+    status: demo && i < 4 ? "已决策" : "待召开",
+    scheduled: plus(start, DAYS[m.phase] + 1),
+    decision: "",
+    sourceNames: m.source_names,
+  }));
+  return {
+    project: {
+      id: pid,
+      name,
+      start,
+      desc: "演示项目｜以住宅开发全周期为例，数据不代表真实工程",
+      owner: "项目总经理",
+    },
+    nodes,
+    meetings,
+  };
+}
+function seed() {
+  let start = plus(now(), -116),
+    p = mkProject("示范项目｜湾区住宅开发", start, "P001");
+  const tasks = [
+    {
+      id: "T001",
+      projectId: "P001",
+      meetingId: "P001-M06",
+      name: "完成总控计划基线确认",
+      owner: "运营经理",
+      due: plus(now(), -4),
+      status: "进行中",
+      evidence: "",
+      priority: "高",
+    },
+    {
+      id: "T002",
+      projectId: "P001",
+      meetingId: "P001-M08",
+      name: "核实招采前置条件及设计接口",
+      owner: "工程负责人",
+      due: plus(now(), -2),
+      status: "待办",
+      evidence: "",
+      priority: "高",
+    },
+    {
+      id: "T003",
+      projectId: "P001",
+      meetingId: "P001-M05",
+      name: "完成客户定位及产品匹配意见",
+      owner: "投资负责人",
+      due: plus(now(), -9),
+      status: "已完成",
+      evidence: "演示：定位评审纪要",
+      priority: "中",
+    },
+  ];
+  const risks = [
+    {
+      id: "R001",
+      projectId: "P001",
+      title: "设计图纸接口未闭环，可能影响招采",
+      level: "高",
+      owner: "设计负责人",
+      source: "主动上报",
+      related: "P001-N63",
+      status: "处理中",
+      action: "组织设计、工程、招采联合核查",
+      due: plus(now(), 3),
+      evidence: "",
+    },
+  ];
+  return {
+    version: 120,
+    projects: [p.project],
+    nodes: p.nodes,
+    meetings: p.meetings,
+    tasks,
+    risks,
+    approvals: [],
+    logs: [],
+    selected: "P001",
+    seq: 120,
+    role: "PMO负责人",
+    actorId: "ops",
+  };
+}
+function normalizeState(j) {
+  if (!j || typeof j !== "object" || !Array.isArray(j.projects) || !Array.isArray(j.nodes)) throw new Error("缺少合法的项目或节点数组");
+  if (!j.projects.length || j.projects.length > 100 || j.nodes.length > 15000) throw new Error("项目或节点数量异常");
+  const arrays = ["meetings","tasks","risks","approvals","logs"];
+  for (const key of arrays) { if (j[key] != null && !Array.isArray(j[key])) throw new Error(key + " 必须是数组"); j[key] ||= []; }
+  const IDs = new Set(), dateOK = x => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x) && dts(x) === x;
+  for (const p of j.projects) {
+    if (!p || typeof p.id !== "string" || !p.id || typeof p.name !== "string" || !p.name.trim() || IDs.has(p.id)) throw new Error("项目ID重复或项目名称缺失");
+    IDs.add(p.id);
+  }
+  const seenNodes = new Set();
+  for (const n of j.nodes) {
+    if (!n || typeof n.id !== "string" || !n.id || seenNodes.has(n.id) || !IDs.has(n.projectId) || !dateOK(n.baseline) || (n.forecast && !dateOK(n.forecast))) throw new Error("节点编号、项目关联或日期非法：" + (n?.name || n?.id || "未知"));
+    seenNodes.add(n.id);
+    n.originalBaseline ||= n.baseline;
+    if (!dateOK(n.originalBaseline)) throw new Error("历史计划基线日期无效");
+    if (!Array.isArray(n.baselineHistory)) n.baselineHistory = [];
+    if (n.actual && !dateOK(n.actual)) throw new Error("实际完成日期无效");
+  }
+  const refs = new Set(j.nodes.map(x=>x.id));
+  const meetRefs = new Set((j.meetings||[]).map(x=>x.id));
+  for (const key of ["meetings","tasks","risks","approvals"]) {
+    for (const x of j[key]) { if (!x || typeof x.id !== "string" || !IDs.has(x.projectId)) throw new Error(key + " 包含无效关联项目"); }
+  }
+  for (const t of j.tasks) { if (t.nodeId && !refs.has(t.nodeId)) throw new Error("任务关联了不存在的节点"); if (t.meetingId && !meetRefs.has(t.meetingId)) throw new Error("任务关联了不存在的会议"); }
+  j.version = 120;
+  j.seq = typeof j.seq === "number" && Number.isFinite(j.seq) ? j.seq : 120;
+  j.actorId = ACTORS.some(x=>x.id===j.actorId) ? j.actorId : ({"PMO负责人":"ops","集团领导":"leader","专业负责人":"design","项目经理":"pm"}[j.role] || "ops");
+  j.role = ACTORS.find(x=>x.id===j.actorId).role;
+  if (!j.selected || !IDs.has(j.selected)) j.selected = j.projects[0].id;
+  return j;
+}
+function save() {
+  if(demoOriginal)return true; if(storageBlocked){notify("存档异常，禁止覆盖原始数据");return false;}
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));return true;
+  } catch (err) {
+    console.warn("Local storage disabled", err);
+    notify("本地存储空间不足或不可用，刚才的修改可能没有保存");return false;
+  }
+}
+function load() {
+  for (const key of [KEY, LEGACY_KEY]) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw) return normalizeState(JSON.parse(raw));
+    } catch (err) { storageBlocked=true;console.warn("未能加载存档", key, err); }
+  }
+  return seed();
+}
+state = load();
+currentRole = actor().role;
+function project() {
+  return (
+    state.projects.find((p) => p.id === state.selected) || state.projects[0]
+  );
+}
+function nodes() {
+  return state.nodes.filter((n) => n.projectId === project().id);
+}
+function meetings() {
+  return state.meetings.filter((n) => n.projectId === project().id);
+}
+function tasks() {
+  return state.tasks.filter((n) => n.projectId === project().id);
+}
+function risks() {
+  return state.risks.filter((n) => n.projectId === project().id);
+}
+function approvals() {
+  return state.approvals.filter((n) => n.projectId === project().id);
+}
+function log(action, detail) {
+  state.logs.unshift({
+    time: new Date().toLocaleString("zh-CN"),
+    project: project().name,
+    role: actorName(),
+    action,
+    detail,
+  });
+  state.logs = state.logs.slice(0, 100);
+}
+function statusClass(s) {
+  return /高|逾期|驳回|异常|阻塞|严重|待整改/.test(s)
+    ? "critical"
+    : /中|待复核|待核实|进行中|待审批|临近|待召开|处理中|待确认|待办/.test(s)
+      ? "warning"
+      : /已完成|已决策|已批准|已关闭|正常/.test(s)
+        ? "ok"
+        : "info";
+}
+function chip(s) {
+  return `<span class="tag ${statusClass(s)}">${e(s)}</span>`;
+}
+function overdue(a) {
+  if (["已完成","已关闭","已决策"].includes(a.status)) return 0;
+  const d = a.baseline || a.due;
+  return d ? Math.max(0, delta(now(),d)) : 0;
+}
+function dueFlag(a) {
+  if (["已完成","已关闭"].includes(a.status)) return chip("已完成");
+  const d = a.baseline || a.due || now();
+  const late = delta(now(),d);
+  const forecastDiff = a.forecast && a.baseline ? delta(a.forecast,a.baseline) : 0;
+  if (late > 0) return chip("基线逾期 D+" + late);
+  if (forecastDiff > 0) return chip("预测延期 +" + forecastDiff + "天");
+  if (late >= -3) return chip("临近 D" + late);
+  if (late >= -7) return chip("待核实 D" + late);
+  return chip("正常");
+}
+function validDate(x){return typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&dts(x)===x}
+function depAnalysis(list){const by=new Map(list.map(x=>[x.id,x])),vis=new Set(),done=new Map(),issues=[];function visit(n){if(done.has(n.id))return done.get(n.id);if(vis.has(n.id))throw Error('依赖存在循环：'+n.name);vis.add(n.id);const own=n.status==='已完成'&&n.actual?n.actual:n.forecast||n.baseline;let predicted=own;for(const id of n.predecessors||[]){const p=by.get(id);if(!p||p.projectId!==n.projectId)throw Error('前置节点不存在或跨项目：'+n.name);const result=visit(p);const min=plus(result,Number(n.durationDays)||1);if(min>predicted)predicted=min;if(n.status==='已完成'&&(p.status!=='已完成'||p.actual&&n.actual&&plus(p.actual,Number(n.durationDays)||1)>n.actual))issues.push('已完成节点存在未满足的前置约束：'+n.name)}vis.delete(n.id);done.set(n.id,predicted);return predicted}list.forEach(visit);return {dates:done,issues}}
+function validateImport(raw){if(!raw||![110,120].includes(raw.version))throw Error('不支持的备份版本');const j=normalizeState(raw);const map=new Map(),actors=new Set(ACTORS.map(a=>a.id)),reviewers=new Set(['ops','leader']);const nonempty=x=>typeof x==='string'&&!!x.trim();const evidence=x=>nonempty(x.evidence);const all=[...j.projects,...j.nodes,...j.meetings,...j.tasks,...j.risks,...j.approvals];for(const x of all){if(!nonempty(x.id)||map.has(x.id))throw Error('全局编号重复或无效：'+x.id);map.set(x.id,x)}const ref=(id,p,arr)=>!!id&&arr.some(x=>x.id===id&&x.projectId===p);const validReview=x=>actors.has(x.submittedBy)&&reviewers.has(x.reviewedBy)&&x.submittedBy!==x.reviewedBy;for(const p of j.projects)if(!validDate(p.start))throw Error('项目起始日期无效');for(const n of j.nodes){if(!nonempty(n.name)||!phaseMap[n.phase]||!TEMPLATE.lanes.includes(n.lane)||!nonempty(n.owner)||!['未开始','进行中','待验收','已完成','阻塞'].includes(n.status))throw Error('节点字段不合法：'+n.id);if(n.status==='已完成'&&(!validDate(n.actual)||!evidence(n)))throw Error('已完成节点缺日期或证据：'+n.id);if(n.status==='待验收'&&(!evidence(n)||!actors.has(n.submittedBy)))throw Error('待验收节点缺提交信息：'+n.id);if(n.status==='已完成'&&(n.submittedBy||n.reviewedBy)&&!validReview(n))throw Error('节点验收身份冲突：'+n.id);if(n.actual&&n.status!=='已完成')throw Error('未完成节点存在实际完成日期');if(n.predecessors!=null&&(!Array.isArray(n.predecessors)||new Set(n.predecessors).size!==n.predecessors.length||n.predecessors.some(id=>id===n.id||!ref(id,n.projectId,j.nodes))))throw Error('节点依赖非法：'+n.id);if(n.durationDays!=null&&(!Number.isInteger(n.durationDays)||n.durationDays<1||n.durationDays>3650))throw Error('节点工期无效');let last=n.originalBaseline;for(const h of n.baselineHistory){if(!h||h.from!==last||!validDate(h.to)||!nonempty(h.reason)||!nonempty(h.approver)||!j.approvals.some(a=>a.id===h.approvalId&&a.refId===n.id&&a.status==='已批准'&&a.payload?.newbase===h.to))throw Error('基线版本链不完整：'+n.id);last=h.to}if(last!==n.baseline)throw Error('基线未通过完整批准链：'+n.id)}for(const p of j.projects)depAnalysis(j.nodes.filter(n=>n.projectId===p.id));for(const m of j.meetings)if(!TEMPLATE.meetings.some(x=>x.id===m.templateId)||!validDate(m.scheduled)||!['待召开','纪要待复核','已决策'].includes(m.status))throw Error('会议模板/状态/日期无效：'+m.id);for(const t of j.tasks){if(!nonempty(t.name)||!nonempty(t.owner)||!validDate(t.due)||!['待办','进行中','待复核','已完成','阻塞'].includes(t.status)||t.nodeId&&!ref(t.nodeId,t.projectId,j.nodes)||t.meetingId&&!ref(t.meetingId,t.projectId,j.meetings)||t.riskId&&!ref(t.riskId,t.projectId,j.risks))throw Error('任务字段或关联非法：'+t.id);if(['待复核','已完成'].includes(t.status)&&!evidence(t))throw Error('任务缺成果证据：'+t.id);if(t.status==='待复核'&&!actors.has(t.submittedBy)||t.status==='已完成'&&(t.submittedBy||t.reviewedBy)&&!validReview(t))throw Error('任务复核身份异常：'+t.id)}for(const r of j.risks){if(!nonempty(r.title)||!nonempty(r.owner)||!validDate(r.due)||!['低','中','高'].includes(r.level)||!['待整改','处理中','待复核','已关闭'].includes(r.status)||r.related&&!ref(r.related,r.projectId,j.nodes)&&!ref(r.related,r.projectId,j.tasks))throw Error('风险字段或关联非法：'+r.id);if(['待复核','已关闭'].includes(r.status)&&!evidence(r))throw Error('风险缺验收证据：'+r.id);if(r.status==='待复核'&&!actors.has(r.submittedBy)||r.status==='已关闭'&&!validReview(r))throw Error('风险复核身份异常：'+r.id)}for(const a of j.approvals){if(!actors.has(a.applicantId)||!nonempty(a.reason)||!['待审批','已批准','已驳回'].includes(a.status)||!a.payload||typeof a.payload!=='object')throw Error('审批申请人/状态/内容无效：'+a.id);if(a.status!=='待审批'){const reviewer=ACTORS.find(x=>a.approvedBy===x.name+'（'+x.role+'）');if(!reviewer||!reviewers.has(reviewer.id)||reviewer.id===a.applicantId)throw Error('审批人非法或自批：'+a.id)}if(a.type==='计划基线变更'){if(!ref(a.refId,a.projectId,j.nodes)||!validDate(a.payload.oldbase)||!validDate(a.payload.newbase))throw Error('基线审批关联/日期异常')}else if(a.type==='会议决议核准'){if(!ref(a.refId,a.projectId,j.meetings)||!validDate(a.payload.due)||!nonempty(a.payload.owner)||!nonempty(a.payload.decision)||a.payload.nodeId&&!ref(a.payload.nodeId,a.projectId,j.nodes))throw Error('会议审批关联/内容异常')}else throw Error('未知审批类型')};return j}
+function derivedRisks() {
+  const out=[];
+  const add = x=>out.push({auto:true,...x});
+  for (const n of nodes().filter(n=>n.status!=="已完成")) {
+    const late = overdue(n), shift = n.forecast && n.baseline ? delta(n.forecast,n.baseline) : 0;
+    const remaining = delta(n.baseline || now(),now()), gate = n.tier === "闸门/关键";
+    if (late>0 || shift>0 || remaining<=7) {
+      const level=(late>=3||gate&&(late>0||shift>0)||shift>=7) ? "高":"中";
+      const kind=late>0 ? `基线逾期 D+${late}` : shift>0 ? `预测延期 ${shift}天` : remaining<=3 ? `临近 D-${remaining}` : `D-${remaining} 进度核实`;
+      add({id:"AR-"+n.id,projectId:n.projectId,title:"计划风险："+n.name,level,owner:n.owner,source:"规则引擎 · "+kind,related:n.id,status:late>0||shift>0?"待整改":"待核实",action:late>0||shift>0?"提交纠偏方案，核实原基线和预计完成时间":"核实交付物准备和依赖关系",due:n.baseline});
+    }
+  }
+  for(const t of tasks().filter(t=>t.status!=="已完成")) {
+    const late=overdue(t),remaining=delta(t.due||now(),now());
+    if(late>0 || remaining<=7) add({id:"AR-"+t.id,projectId:t.projectId,title:"决议任务："+t.name,level:late>=3?"高":"中",owner:t.owner,source:"规则引擎 · "+(late>0?`逾期 D+${late}`:remaining<=3?`临近 D-${remaining}`:`D-${remaining} 进度核实`),related:t.id,status:late>0?"待整改":"待核实",action:"核实责任、成果与完成期限",due:t.due});
+  }
+  return out.filter(x=>!risks().some(r=>r.autoSource===x.id&&r.status!=="已关闭"));
+}
+function rateFor(ns,key){const due=ns.filter(n=>(n[key]||n.baseline)<=now());const hit=due.filter(n=>n.status==="已完成"&&n.actual&&n.evidence&&n.actual<=(n[key]||n.baseline)).length;return {hit,total:due.length,value:due.length?Math.round(100*hit/due.length):null}}
+function rateText(r){return r.value===null?"—":r.value+"%"}
+function dualRates(){return {original:rateFor(nodes(),"originalBaseline"),approved:rateFor(nodes(),"baseline")}}
+function kpis() {
+  let n = nodes(),
+    t = tasks(),
+    r = [...risks().filter((x) => x.status !== "已关闭"), ...derivedRisks()],
+    done = n.filter((x) => x.status === "已完成").length,
+    due = n.filter((x) => x.baseline <= now());
+  let rate = due.length
+    ? Math.round(
+        (100 *
+          due.filter((x) => x.status === "已完成" && x.actual <= x.baseline)
+            .length) /
+          due.length,
+      )
+    : 100;
+  return {
+    total: n.length,
+    done,
+    rate, ...dualRates(),
+    pending: t.filter((x) => x.status !== "已完成").length,
+    risk: r.length,
+    high: r.filter((x) => x.level === "高").length,
+    meet: meetings().filter((x) => x.status === "已决策").length,
+  };
+}
+function setView(v) {
+  view = v;
+  search = "";
+  phaseFilter = "";
+  statusFilter = "";
+  laneFilter = "";
+  taskFocus = "";
+  render();
+  window.scrollTo(0, 0);
+}
+function dependenciesPage(){let result;try{result=depAnalysis(nodes())}catch(err){return intro('计划依赖分析',e(err.message))}const affected=nodes().filter(n=>n.status!=='已完成'&&result.dates.get(n.id)>(n.forecast||n.baseline));return `${intro('计划依赖分析','手工确认前置关系；仅支持FS、0天时滞、自然日工期。无关系不等于无风险，不是完整CPM。计算结果只读，不覆盖预测或正式基线。')}<div class="card panel"><h3>依赖影响 ${affected.length} 项</h3>${result.issues.map(x=>`<p class="warning-box">${e(x)}</p>`).join('')}<div class="tablebox"><table class="table"><thead><tr><th>节点</th><th>前置关系 / 工期</th><th>现预测</th><th>约束后预计</th><th>影响</th><th>操作</th></tr></thead><tbody>${nodes().map(n=>`<tr><td data-col="节点">${e(n.name)}</td><td data-col="依赖">${(n.predecessors||[]).map(id=>e(nodes().find(x=>x.id===id)?.name||id)).join('；')||'未配置'} / ${n.durationDays||1}日</td><td data-col="现预测">${e(n.forecast||n.baseline)}</td><td data-col="约束后">${e(result.dates.get(n.id))}</td><td data-col="影响">${n.status==='已完成'?'已完成':chip(delta(result.dates.get(n.id),n.forecast||n.baseline)>0?'预测延期 +'+delta(result.dates.get(n.id),n.forecast||n.baseline)+'天':'无新增影响')}</td><td data-col="操作"><button class="btn small" data-action="edit-deps" data-id="${e(n.id)}">配置依赖</button></td></tr>`).join('')}</tbody></table></div></div>`}
+function makeDemo(){const pid='DEMO-CASE',base=plus(now(),-5),n1={id:'D-N1',projectId:pid,name:'设计交付 / Design package',phase:'D',lane:'产品/设计',tier:'闸门/关键',owner:'设计负责人',requiredOutput:'设计图纸签收及接口确认',baseline:base,originalBaseline:base,baselineHistory:[],forecast:plus(now(),4),actual:'',status:'进行中',evidence:'',blocker:'设计接口待确认',durationDays:2,predecessors:[]},n2={...n1,baselineHistory:[],id:'D-N2',name:'招采交底 / Procurement handover',lane:'成本/招采',owner:'成本招采负责人',baseline:plus(now(),2),originalBaseline:plus(now(),2),forecast:plus(now(),2),predecessors:['D-N1'],durationDays:3};return {version:120,projects:[{id:pid,name:'演示案例（虚构） / Sample case',start:plus(now(),-30),desc:'隔离演示',owner:'项目经理'}],nodes:[n1,n2],meetings:[],tasks:[],risks:[],approvals:[],logs:[],selected:pid,seq:900,actorId:'design',role:'专业负责人'}}
+const caseSteps=[['风险识别 / Detect','设计图纸预测延期；依赖分析显示招采可能被拖延。'],['风险立项 / Register','将预警转为正式风险，指定责任人、纠偏措施与期限。'],['决策与任务 / Decide','模拟跨部门协调、申请基线调整并建立整改任务；预测保持独立。'],['提交验收 / Submit','设计负责人提交模拟成果证据，进入待复核。'],['独立验收 / Verify','切换PMO操作人，审批基线、验收整改任务与节点，并关闭风险。'],['复盘 / Review','比较原始承诺与审批基线，查看计划依赖、留痕与实际结果。']];
+function casePage(){return `${intro('3分钟业务演示 / Interactive case','案例全部虚构。点击开始进入独立内存环境，不会改写或导出你的原项目数据；退出恢复原工作台。')}<div class="card panel"><h3>设计交付延期 → 招采风险 → 整改验收</h3>${demoOriginal?`<div class="notice">步骤 ${demoStep+1}/6 · ${e(caseSteps[demoStep][0])} · 当前演示身份：${e(actorName())}</div><p>${e(caseSteps[demoStep][1])}</p><div class="pillgroup"><span class="pill">风险 ${risks().length}</span><span class="pill">任务 ${tasks().length}</span><span class="pill">日志 ${state.logs.length}</span></div><div class="buttons">${demoStep<5?`<button class="btn primary" data-action="demo-next">执行此步骤 / Continue</button>`:''}<button class="btn" data-nav="risk">风险中心</button><button class="btn" data-nav="dependencies">依赖分析</button><button class="btn" data-nav="performance">绩效</button><button class="btn danger" data-action="demo-exit">结束并恢复原项目</button></div>`:`<button class="btn primary" data-action="demo-start">开始隔离演示 / Start demo</button>`}<div class="timeline" style="margin-top:24px">${caseSteps.map((x,i)=>`<div><strong>${i+1}. ${e(x[0])}</strong><p class="muted">${e(x[1])}</p></div>`).join('')}</div></div>`}
+function advanceDemo(){const n=nodes()[0];if(demoStep===0){log('演示风险识别',n.name)}if(demoStep===1){state.risks.push({id:'D-R1',projectId:project().id,title:'设计接口延期风险',level:'高',owner:'设计负责人',related:n.id,autoSource:'AR-'+n.id,source:'演示规则转正式风险',status:'待整改',action:'联合核查设计与招采接口',due:plus(now(),3),evidence:''});log('演示立项','D-R1')}if(demoStep===2){if(!risks().some(x=>x.id==='D-R1'))return notify('请先登记风险');state.tasks.push({id:'D-T1',projectId:project().id,nodeId:n.id,riskId:'D-R1',name:'设计接口确认及招采交底',owner:'设计负责人',due:plus(now(),2),status:'进行中',evidence:'',priority:'高'});state.actorId='design';currentRole=actor().role;state.approvals.push({id:'D-AP1',projectId:project().id,type:'计划基线变更',title:n.name,reason:'模拟：跨部门接口约束变化，责任待核',time:new Date().toLocaleString('zh-CN'),status:'待审批',applicantId:'design',applicantName:actorName(),refId:n.id,payload:{oldbase:n.baseline,newbase:now()}});log('演示协调决策','建立整改任务，提交基线调整申请，未直接改基线')}if(demoStep===3){const t=tasks().find(x=>x.id==='D-T1'),r=risks().find(x=>x.id==='D-R1');if(!t||!r)return;state.actorId='design';currentRole=actor().role;for(const x of [t,r])Object.assign(x,{status:'待复核',evidence:'模拟证据：已确认图纸与接口签收清单',submittedBy:'design',submittedAt:new Date().toISOString()});Object.assign(n,{status:'待验收',evidence:'模拟证据：设计成果签收及招采接口确认',submittedBy:'design',submittedAt:new Date().toISOString()});log('演示提交复核','D-T1 / D-R1 / D-N1')}if(demoStep===4){const t=tasks().find(x=>x.id==='D-T1'),r=risks().find(x=>x.id==='D-R1');if(!t||!r||t.status!=='待复核'||r.status!=='待复核'||t.submittedBy!=='design'||r.submittedBy!=='design')return notify('验收前置条件不满足');state.actorId='ops';currentRole=actor().role;Object.assign(t,{status:'已完成',reviewedBy:'ops',reviewedAt:new Date().toISOString()});Object.assign(r,{status:'已关闭',reviewedBy:'ops',reviewedAt:new Date().toISOString()});const forecastBefore=n.forecast;action('approve','D-AP1');if(n.forecast!==forecastBefore)return notify('演示校验失败：预测发生意外变化');Object.assign(n,{forecast:now(),actual:now(),status:'已完成',reviewedBy:'ops',reviewedAt:new Date().toISOString()});log('演示独立验收','任务与风险闭环；预测独立更新，原始承诺未改变')}demoStep++;render()}
+const translations={'管理驾驶舱':'Dashboard','全周期轨道':'Lifecycle rail','计划节点':'Plan milestones','会议决策':'Meetings','决议任务':'Action items','风险预警':'Risk alerts','变更与审批':'Change approvals','绩效与制度':'Performance','配置与导出':'Settings & export','计划依赖':'Dependencies','3分钟演示':'3-min case','可交互演示原型':'Interactive prototype','演示操作人':'Demo actor','＋ 创建项目':'+ New project','☰ 菜单':'☰ Menu','地产项目全周期运营管理':'Real estate lifecycle management','项目运营总控台':'Project control dashboard','全景计划节点':'Plan milestones','已完成 / 总节点':'Completed / total','原始承诺 / 审批基线达成率':'Original / approved baseline attainment','待闭环会议决议任务':'Open action items','风险提示 / 高风险':'Risks / high risk','项目生命周期 · 八阶段轨道':'Lifecycle · eight stages','风险与预警':'Risks & alerts','关键闭环 · 最近决议事项':'Recent actions','管理闭环示意':'Governance workflow','计划节点管理':'Milestone management','全部阶段':'All phases','全部专业':'All disciplines','全部状态':'All statuses','筛选':'Filter','管理':'Manage','未开始':'Not started','进行中':'In progress','待验收':'Pending acceptance','待复核':'Pending review','已完成':'Completed','待审批':'Pending approval','已批准':'Approved','已驳回':'Rejected','已关闭':'Closed','待整改':'Open','处理中':'In treatment','阻塞':'Blocked','待办':'To do','批准':'Approve','驳回':'Reject','处置':'Treat','转正式风险':'Register risk','建立整改任务':'Create action','查看来源':'View source','配置依赖':'Edit dependencies','保存':'Save','取消':'Cancel','节点':'Milestone','负责人':'Owner','计划基线':'Baseline','预测完成':'Forecast finish','状态':'Status','预警':'Alert','操作':'Actions','风险事件':'Risk event','来源':'Source','建议措施':'Mitigation','等级与状态':'Level / status','类型':'Type','申请内容':'Request','原因/说明':'Reason','发起时间':'Submitted','审批操作':'Approval action','计划依赖分析':'Schedule dependencies','现预测':'Current forecast','约束后预计':'Constrained forecast','影响':'Impact','前置关系 / 工期':'Predecessors / duration','导出JSON':'Export JSON','节点CSV':'Milestones CSV','任务CSV':'Actions CSV'};
+function translateUI(root=document.querySelector('#app')){if(language!=='en'||!root)return;root.querySelectorAll("option:not([value])").forEach(x=>x.value=x.textContent);const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(walker.nextNode()){const x=walker.currentNode;const t=x.nodeValue.trim();if(translations[t])x.nodeValue=x.nodeValue.replace(t,translations[t])}root.querySelectorAll('td[data-col]').forEach(x=>{const t=x.getAttribute('data-col');if(translations[t])x.setAttribute('data-col',translations[t])});if(root.id==='app'){const main=root.querySelector('.content');if(main){const note=document.createElement('div');note.className='notice';note.textContent='English navigation and core controls. Original business template, records and detailed explanations remain in Chinese.';main.prepend(note)}}}
+function render() {
+  const k = kpis(),
+    p = project();
+  $("#app").innerHTML =
+    `<aside class="sidebar" id="sidebar"><div class="brand"><div class="mini">PMO PLATFORM / DEMO V1.2</div><strong>PROJECT RAIL</strong><small>地产项目全周期运营管理</small></div><nav class="nav">${navs.map((n) => `<button data-nav="${n[0]}" class="${view === n[0] ? "active" : ""}" title="${n[2]}"><span class="sym">${n[1]}</span><span class="label">${n[2]}</span></button>`).join("")}</nav><div class="sidebar-foot">源自全景计划模板 + 全周期会议卡片<br>105个计划节点 · 16个会议模板<br>本机原型 V1.2，不含企业级身份鉴权</div></aside><button type="button" class="sidebar-backdrop" data-action="close-nav" aria-label="关闭功能菜单"></button><div class="main"><header class="topbar"><div class="topbar-left"><button type="button" class="nav-toggle" data-action="toggle-nav" aria-controls="sidebar" aria-expanded="false">☰ 菜单</button><h1>${navs.find((n) => n[0] === view)?.[2] || ""}</h1><span class="demo">${demoOriginal?"隔离演示 · 不写入本地":"可交互演示原型"}</span><button class="btn small" data-action="lang">${language==="zh"?"EN":"中文"}</button>${demoOriginal?`<button class="btn small danger" data-action="demo-exit">退出隔离案例</button>`:""}<select id="projectSelect" class="projectSelect">${state.projects.map((x) => `<option value="${e(x.id)}" ${x.id === p.id ? "selected" : ""}>${e(x.name)}</option>`).join("")}</select><button class="btn small" data-action="new-project">＋ 创建项目</button></div><div class="role"><span>演示操作人</span><select id="roleSel">${ACTORS.map((x) => `<option value="${x.id}" ${actor().id === x.id ? "selected" : ""}>${e(x.name)} · ${e(x.role)}</option>`).join("")}</select></div></header><nav class="mobile-nav" aria-label="功能模块">${navs.map((n) => `<button type="button" data-nav="${n[0]}" class="${view === n[0] ? "active" : ""}">${n[1]} ${n[2]}</button>`).join("")}</nav><main class="content">${renderPage(k)}<div class="disclaimer">产品定位：内部管理系统的功能原型。当前演示数据虚构；规则仅在打开页面、操作或刷新时计算；数据默认保存在本机浏览器，不提供多人协同、云端权限、不可篡改审计、实时通知或合法奖惩自动执行。</div></main></div>`;
+  translateUI();
+}
+function intro(title, sub) {
+  return `<div class="page-intro"><div class="kicker">PROJECT MANAGEMENT SYSTEM · PROTOTYPE</div><h2>${e(title)}</h2><p>${sub}</p></div>`;
+}
+function renderPage(k) {
+  switch (view) {
+    case "dashboard":
+      return dashboard(k);
+    case "rail":
+      return rail();
+    case "plan":
+      return plan();
+    case "meeting":
+      return meeting();
+    case "task":
+      return task();
+    case "risk":
+      return risk();
+    case "approval":
+      return approval();
+    case "performance":
+      return performance();
+    case "dependencies": return dependenciesPage();
+    case "case": return casePage();
+    case "settings":
+      return settings();
+  }
+  return dashboard(k);
+}
+function stageStrip() {
+  let ns = nodes();
+  return `<div class="stage-grid">${TEMPLATE.phases
+    .map((p) => {
+      let a = ns.filter((x) => x.phase === p[0]),
+        done = a.filter((x) => x.status === "已完成").length,
+        rate = a.length ? Math.round((done / a.length) * 100) : 0;
+      return `<button class="stage ${phaseFilter === p[0] ? "active" : ""}" data-action="stage" data-id="${p[0]}"><strong>${e(p[1])}</strong><small>${e(p[2])}</small><div class="bar"><span style="width:${rate}%"></span></div><div class="n">${done}/${a.length} · ${rate}%</div></button>`;
+    })
+    .join("")}</div>`;
+}
+function dashboard(k) {
+  let near = derivedRisks().slice(0, 5),
+    openRisks = [...risks().filter((x) => x.status !== "已关闭"), ...near];
+  return `${intro("项目运营总控台", "计划、会议、审批、任务与风险实时联动；当前为演示数据，请从操作人切换体验完整闭环。")}<div class="grid"><div class="card metric"><div class="name">全景计划节点</div><div class="num">${k.done}<span style="font-size:17px;color:#9ca7b3"> / ${k.total}</span></div><div class="extra">已完成 / 总节点</div></div><div class="card metric"><div class="name">原始承诺 / 审批基线达成率</div><div class="num" style="font-size:23px">${rateText(k.original)} / ${rateText(k.approved)}</div><div class="extra">原始 ${k.original.hit}/${k.original.total} · 审批 ${k.approved.hit}/${k.approved.total}；按各自到期节点</div></div><div class="card metric"><div class="name">待闭环会议决议任务</div><div class="num">${k.pending}</div><div class="extra">会议决议核准后生成任务</div></div><div class="card metric"><div class="name">风险提示 / 高风险</div><div class="num">${k.risk} <span style="font-size:15px;color:#d44e4e"> / ${k.high}</span></div><div class="extra">规则触发＋人工风险</div></div></div><div class="section card panel"><div class="section-head"><h3>项目生命周期 · 八阶段轨道</h3><button class="btn small" data-nav="rail">查看专业分轨 →</button></div>${stageStrip()}</div><div class="section two"><div class="card panel"><div class="section-head"><h3>风险与预警</h3><button class="btn small" data-nav="risk">进入风险中心</button></div>${
+    openRisks.length
+      ? openRisks
+          .slice(0, 5)
+          .map(
+            (x) =>
+              `<div class="listline"><div class="rowlinks">${chip(x.level + "风险")} <span class="muted small">${e(x.owner)} · ${e(x.source)}</span></div><strong>${e(x.title)}</strong><span class="muted small">建议动作：${e(x.action)}</span></div>`,
+          )
+          .join("")
+      : '<div class="empty">暂无待处理风险</div>'
+  }</div><div class="card panel"><div class="section-head"><h3>关键闭环 · 最近决议事项</h3><button class="btn small" data-nav="task">查看决议任务</button></div>${
+    tasks()
+      .slice(0, 5)
+      .map(
+        (t) =>
+          `<div class="listline"><div class="rowlinks">${chip(t.status)}<span class="muted small">${e(t.due)}</span></div><strong>${e(t.name)}</strong><span class="small muted">负责人：${e(t.owner)}</span></div>`,
+      )
+      .join("") || '<div class="empty">暂无决议任务</div>'
+  }<div class="notice" style="margin-top:15px">示范链路：会议纪要经复核后生成责任任务；任务执行情况反馈到节点、风险与绩效证据。</div></div></div><div class="section card panel"><div class="section-head"><h3>管理闭环示意</h3><span class="muted small">强制关联而非独立台账</span></div><div class="pillgroup">${["全景计划基线", "→ 节点触发会议", "→ 会议决议审批", "→ 自动创建任务", "→ 异常预警", "→ 整改与验收", "→ 绩效证据"].map((x) => `<span class="pill">${x}</span>`).join("")}</div></div>`;
+}
+function rail() {
+  const miniNodes = (item, laneName) => {
+    const shown = item.slice(0, 4).map((n) => {
+      const left = delta(n.baseline || now(), now());
+      const cls =
+        n.status === "已完成"
+          ? "is-done"
+          : overdue(n) > 0 || left < 0
+            ? "is-overdue"
+            : left >= 0 && left <= 7
+              ? "is-warn"
+              : "";
+      return `<button type="button" class="mini-node ${cls}" data-action="edit-node" data-id="${e(n.id)}" title="${e(n.name)} · ${e(n.status)}">${e(n.name)} ${n.tier === "闸门/关键" ? "◆" : ""}</button>`;
+    }).join("");
+    const more = item.length > 4 ? `<button type="button" class="btn small" style="margin-top:4px;width:100%" data-action="open-lane" data-phase="${item[0] ? item[0].phase : ""}" data-lane="${e(laneName)}">以及 ${item.length - 4} 项…</button>` : "";
+    return shown + more;
+  };
+  let grid = TEMPLATE.lanes.map((l) => ({
+    name: l,
+    items: TEMPLATE.phases.map((p) =>
+      nodes().filter((n) => n.lane === l && n.phase === p[0]),
+    ),
+  }));
+  const current = TEMPLATE.phases.some((p) => p[0] === railPhase) ? railPhase : "A";
+  const phaseMeta = TEMPLATE.phases.find((p) => p[0] === current);
+  const mobileStack = TEMPLATE.lanes
+    .map((l) => {
+      const item = nodes().filter((n) => n.lane === l && n.phase === current);
+      return `<div class="rail-lane-card"><div class="line-name">${e(l)}</div><div class="lane-cell">${miniNodes(item, l) || '<span class="muted small">该阶段此专业暂无节点</span>'}</div></div>`;
+    })
+    .join("");
+  return `${intro("地产项目全周期专业轨道", "横轴为八个项目阶段，纵轴为专业工作流；每个节点保持唯一编号和计划状态。点击阶段可以跳转筛选节点。")}<div class="card panel"><div class="section-head"><h3>投资 → 开发 → 开盘 → 交付的并行执行结构</h3><span class="muted small">源自上传的全景计划，不代表固定施工工序或强制工期</span></div><div class="rail-mobile"><p class="rail-mobile-hint">全部八个阶段均可点选，不会只留在视口外。当前显示 ${e(phaseMeta[0])} ${e(phaseMeta[1])}（${e(phaseMeta[2])}）。</p><div class="rail-phase-picker" role="tablist" aria-label="项目阶段">${TEMPLATE.phases.map((p) => `<button type="button" class="stage ${p[0] === current ? "active" : ""}" data-action="rail-phase" data-id="${p[0]}"><strong>${e(p[0])} ${e(p[1])}</strong><small>${e(p[2])}</small></button>`).join("")}</div><div class="rail-phase-stack">${mobileStack}</div></div><div class="rail-matrix"><div class="lane"><div class="heading">专业 / 阶段</div>${TEMPLATE.phases.map((p) => `<div class="heading"><strong>${p[0]} ${e(p[1])}</strong><br><span style="color:#c4d9e8">${e(p[2])}</span></div>`).join("")}${grid
+    .map(
+      (g) =>
+        `<div class="line-name">${e(g.name)}</div>${g.items
+          .map((item) => `<div class="lane-cell">${miniNodes(item, g.name)}</div>`)
+          .join("")}`,
+    )
+    .join(
+      "",
+    )}</div></div></div><div class="section card panel"><div class="section-head"><h3>五类会议与计划联动</h3></div><div class="pillgroup">${TEMPLATE.types.map((x) => `<span class="pill">${e(x)}</span>`).join("")}</div><div class="notice">总轨道用于管理总览；真正实施时还需要逐项配置前置节点、责任人、允许开工条件、节点验收证据与变更授权。不能仅靠图形连接线判断关键路径。</div></div>`;
+}
+
+function plan() {
+  let rows = nodes().filter(
+    (n) =>
+      (!phaseFilter || n.phase === phaseFilter) &&
+      (!laneFilter || n.lane === laneFilter) &&
+      (!statusFilter || n.status === statusFilter) &&
+      (!search || (n.name + n.owner + n.lane).includes(search)),
+  );
+  return `${intro("全景计划 · 节点执行管理", "区分原计划基线、当前预测完成日、实际完成日；基线修改必须提交审批，防止通过改日期制造节点达成。")}<div class="card panel"><div class="section-head"><h3>计划节点管理</h3><button class="btn primary small" data-action="add-node">＋ 新增项目专属节点</button></div><div class="filters"><input class="field search" placeholder="搜索节点/负责人/专业" id="findNode" value="${e(search)}"/><select id="phaseFilter" class="field"><option value="">全部阶段</option>${TEMPLATE.phases.map((p) => `<option value="${p[0]}" ${phaseFilter === p[0] ? "selected" : ""}>${e(p[1])}</option>`).join("")}</select><select id="laneFilter" class="field"><option value="">全部专业</option>${TEMPLATE.lanes.map((x) => `<option ${laneFilter === x ? "selected" : ""}>${e(x)}</option>`).join("")}</select><select id="statusFilter" class="field"><option value="">全部状态</option>${["未开始", "进行中", "待验收", "已完成", "阻塞"].map((x) => `<option ${statusFilter === x ? "selected" : ""}>${x}</option>`).join("")}</select><button class="btn small" data-action="apply-filter">筛选</button><span class="muted small">共 ${rows.length} 项</span></div><div class="tablebox"><p class="table-scroll-hint">窄屏以卡片显示名称、状态、日期和操作；宽屏仍为表格。</p><table class="table"><thead><tr><th>来源/节点</th><th>阶段/轨道</th><th>负责人</th><th>计划基线</th><th>预测完成</th><th>状态</th><th>预警</th><th>操作</th></tr></thead><tbody>${rows
+    .map(
+      (n) =>
+        `<tr><td data-col="节点"><div class="small muted">源行 ${e(n.templateRow || "自定义")} · ${e(n.tier)} ${n.baselineHistory?.length ? "· 基线已变更"+n.baselineHistory.length+"次" : ""}</div><strong>${e(n.name)}</strong></td><td data-col="阶段/专业">${e(phaseMap[n.phase])}<div class="muted small">${e(n.lane)}</div></td><td data-col="负责人">${e(n.owner)}</td><td data-col="计划基线">${e(n.baseline)}<div class="small muted">初始 ${e(n.originalBaseline||n.baseline)}</div></td><td data-col="预测完成">${e(n.forecast)}</td><td data-col="状态">${chip(n.status)}</td><td data-col="预警">${dueFlag(n)}</td><td data-col="操作"><button class="btn small" data-action="edit-node" data-id="${e(n.id)}">管理</button></td></tr>`,
+    )
+    .join("")}</tbody></table></div></div>`;
+}
+function meeting() {
+  let arr = meetings().filter((x) => {
+    const t = TEMPLATE.meetings.find((z) => z.id === x.templateId);
+    return !phaseFilter || t.phase === phaseFilter;
+  });
+  return `${intro("项目会议管理 · 从会议卡片到任务闭环", "会议应由节点或风险触发；不是“开完会就结束”，决议须核准后自动生成责任任务并进入督办台账。")}<div class="section-head"><div class="filters"><select class="field" id="phaseFilter"><option value="">全部阶段</option>${TEMPLATE.phases.map((p) => `<option value="${p[0]}" ${phaseFilter === p[0] ? "selected" : ""}>${e(p[1])}</option>`).join("")}</select><button class="btn" data-action="apply-filter">筛选</button></div><span class="muted small">${arr.length} 项会议模板实例</span></div><div class="meeting-grid">${arr
+    .map((m) => {
+      let x = TEMPLATE.meetings.find((z) => z.id === m.templateId);
+      return `<div class="card meeting"><div class="rowlinks"><span class="tag info">${e(phaseMap[x.phase])}</span>${chip(x.type)} ${chip(m.status)}</div><div class="mtitle">${e(x.name)}</div><p><strong>触发：</strong>${e(x.trigger)}</p><p><strong>必备输入：</strong>${e(x.inputs)}</p><p><strong>输出：</strong>${e(x.outputs)}</p><p class="small muted">源会议：${e(x.source_names || "全景计划补充")} · 决策层级：${e(x.approver)}</p><div class="meeting-footer"><span class="muted small">参考时间 ${e(m.scheduled)}</span><button class="btn small primary" data-action="meeting-action" data-id="${m.id}">录入决议 →</button></div></div>`;
+    })
+    .join("")}</div>`;
+}
+function task() {
+  let arr = tasks().filter((t) => (!taskFocus || t.id === taskFocus) && (!statusFilter || t.status === statusFilter));
+  return `${intro("会议决议 · 责任任务闭环", "所有任务关联会议决议；负责人与期限必须明确。任务报完成后需要证据及复核，不允许简单点击“完成”即计入绩效。")}<div class="section-head"><div class="filters"><select class="field" id="statusFilter"><option value="">全部状态</option>${["待办", "进行中", "待复核", "已完成", "阻塞"].map((x) => `<option ${statusFilter === x ? "selected" : ""}>${x}</option>`).join("")}</select><button class="btn small" data-action="apply-filter">筛选</button>${taskFocus?`<button class="btn small" data-action="clear-task-focus">显示全部任务</button>`:""}</div><button class="btn primary small" data-nav="meeting">从会议创建决议</button></div><div class="tablebox"><p class="table-scroll-hint">窄屏以卡片显示名称、状态、日期和操作；宽屏仍为表格。</p><table class="table"><thead><tr><th>决议任务</th><th>来源会议</th><th>责任人</th><th>完成期限</th><th>状态</th><th>预警</th><th>操作</th></tr></thead><tbody>${arr.map((t) => `<tr><td data-col="任务"><strong>${e(t.name)}</strong><div class="muted small">${e(t.id)}</div></td><td data-col="来源会议">${e((TEMPLATE.meetings.find((x) => t.meetingId?.endsWith(x.id)) || {}).name || "专项会议")}${t.nodeId ? `<div class="small"><button class="btn small" data-action="goto-related" data-id="${e(t.nodeId)}">关联节点</button></div>` : ""}</td><td data-col="责任人">${e(t.owner)}</td><td data-col="完成期限">${e(t.due)}</td><td data-col="状态">${chip(t.status)}</td><td data-col="预警">${dueFlag(t)}</td><td data-col="操作"><button class="btn small" data-action="edit-task" data-id="${e(t.id)}">处理</button></td></tr>`).join("") || '<tr><td colspan="7" class="empty">暂无决议任务，请先创建会议决议并完成审批</td></tr>'}</tbody></table></div>`;
+}
+function risk() {
+  let all = [...risks(), ...derivedRisks()];
+  return `${intro("风险预警中心 · 规则触发与整改跟踪", "系统根据计划基线、预测偏差和决议逾期计算预警；质量、安全及合同风险应有独立上报入口。示范规则不等于真实项目风险等级。")}<div class="section-head"><div class="rowlinks"><span class="tag critical">高风险 ${all.filter((x) => x.level === "高").length}</span><span class="tag warning">中风险 ${all.filter((x) => x.level === "中").length}</span></div><button class="btn primary small" data-action="add-risk">＋ 人工登记风险</button></div><div class="tablebox"><p class="table-scroll-hint">窄屏以卡片显示名称、状态、日期和操作；宽屏仍为表格。</p><table class="table"><thead><tr><th>风险事件</th><th>等级与状态</th><th>责任人</th><th>来源</th><th>建议措施</th><th>操作</th></tr></thead><tbody>${
+    all
+      .slice(0, 300)
+      .map(
+        (x) =>
+          `<tr><td data-col="风险事件"><strong>${e(x.title)}</strong><div class="small muted">${e(x.related || x.id)}</div></td><td data-col="等级与状态">${chip(x.level + "风险")} ${chip(x.status)}</td><td data-col="责任人">${e(x.owner)}</td><td data-col="来源">${e(x.source)}</td><td class="ellipsis" data-col="建议措施">${e(x.action || "核查风险原因")}</td><td data-col="操作">${x.auto ? `<button class="btn small" data-action="goto-related" data-id="${e(x.related)}">查看来源</button> <button class="btn small primary" data-action="promote-risk" data-id="${e(x.id)}">转正式风险</button>` : `<button class="btn small" data-action="edit-risk" data-id="${e(x.id)}">处置</button> ${x.status!=="已关闭"?`<button class="btn small" data-action="risk-task" data-id="${e(x.id)}">建立整改任务</button>`:""}`}</td></tr>`,
+      )
+      .join("") || '<tr><td colspan="6" class="empty">无风险记录</td></tr>'
+  }</tbody></table></div><div class="section card panel"><h3>示范预警规则</h3><div class="pillgroup">${["D−7：进度核实", "D−3：黄色预警", "D+1：逾期记录", "D+3：升级红色", "关键闸门缺成果：禁止默认放行", "重大安全/合规：立即人工升级"].map((x) => `<span class="pill">${x}</span>`).join("")}</div><div class="warning-box">实际生产系统必须区分“工作日期”与节假日，配置分业务的预警阈值和风险分类；延期并不自动认定为个人责任。</div></div>`;
+}
+function approval() {
+  let a = approvals();
+  return `${intro("变更与审批 · 权限控制", "基线变更、会议决议和任务验收不可由申请人直接自批。演示操作人可切换以测试“申请—独立审批”，但不具备真实身份验证。")}<div class="section card panel"><div class="section-head"><h3>审批队列</h3><span class="muted small">待审批 ${a.filter((x) => x.status === "待审批").length} · 当前操作人：${e(actorName())}</span></div><div class="tablebox"><p class="table-scroll-hint">窄屏以卡片显示名称、状态、日期和操作；宽屏仍为表格。</p><table class="table"><thead><tr><th>类型</th><th>申请内容</th><th>原因/说明</th><th>申请状态</th><th>发起时间</th><th>审批操作</th></tr></thead><tbody>${a.map((x) => `<tr><td data-col="类型">${chip(x.type)}</td><td data-col="申请内容"><strong>${e(x.title)}</strong><div class="small muted">申请人：${e(x.applicantName || "历史记录")}</div></td><td data-col="原因/说明" style="max-width:330px">${e(x.reason)}${x.payload?.oldbase ? `<div class="muted small">${e(x.payload.oldbase)} → ${e(x.payload.newbase)}</div>` : ""}</td><td data-col="状态">${chip(x.status)}</td><td class="small muted" data-col="发起时间">${e(x.time)}</td><td data-col="操作"><div class="buttons">${x.status === "待审批" ? `<button class="btn small primary" data-action="approve" data-id="${e(x.id)}">批准</button><button class="btn small danger" data-action="reject" data-id="${e(x.id)}">驳回</button>` : "—"}</div></td></tr>`).join("") || '<tr><td colspan="6" class="empty">暂无审批事项。可以先到“计划节点”申请调整基线，或到“会议决策”录入会议决议。</td></tr>'}</tbody></table></div><div class="warning-box" style="margin-top:14px">已启用演示操作人隔离：同一操作人不可审批自己的申请。正式部署仍必须配置账号认证、RBAC 权限、服务端审计和不可篡改日志。</div></div>`;
+}
+function performance() {
+  const rates=dualRates();const due = nodes().filter((n) => n.baseline <= now()),
+    ontime = due.length
+      ? Math.round(
+          (100 *
+            due.filter((n) => n.status === "已完成" && n.actual <= n.baseline)
+              .length) /
+            due.length,
+        )
+      : 100,
+    td = tasks(),
+    closure = td.length
+      ? Math.round(
+          (100 * td.filter((t) => t.status === "已完成").length) / td.length,
+        )
+      : 100,
+    risksDone = risks().length
+      ? Math.round(
+          (100 * risks().filter((r) => r.status === "已关闭").length) /
+            risks().length,
+        )
+      : 100,
+    ev = nodes().filter((n) => n.status === "已完成"),
+    evrate = ev.length
+      ? Math.round((100 * ev.filter((n) => n.evidence).length) / ev.length)
+      : 100;
+  let vals = [
+      { label: "计划节点按期履约", weight: 40, val: ontime },
+      { label: "会议决议任务关闭", weight: 30, val: closure },
+      { label: "风险整改闭环", weight: 20, val: risksDone },
+      { label: "成果证据完整率", weight: 10, val: evrate },
+    ],
+    score = Math.round(vals.reduce((a, x) => a + (x.weight * x.val) / 100, 0));
+  return `${intro("绩效评价与奖惩依据", "系统先生成证据链与绩效建议，再由有权限的管理者核实责任、考虑免责事由和员工申诉。不能直接根据逾期天数自动扣薪。")}<div class="two"><div class="card panel"><div class="section-head"><h3>演示绩效评分卡</h3><div class="notice">原始承诺达成 ${rateText(rates.original)} (${rates.original.hit}/${rates.original.total})；审批基线达成 ${rateText(rates.approved)} (${rates.approved.hit}/${rates.approved.total})。评分仍以审批口径演示，两口径不混算。</div><span class="tag info">项目维度 · 模拟分值，非个人考核</span></div><div class="score">${score}<span class="muted" style="font-size:13px"> / 100</span></div>${vals.map((v) => `<div style="margin:15px 0"><div class="section-head" style="margin:0"><span>${e(v.label)} <small class="muted">权重${v.weight}%</small></span><strong>${v.val}%</strong></div><div class="score-track"><span style="width:${v.val}%"></span></div></div>`).join("")}<div class="notice">演示值不具备实际考核效力。必须先确认基线、调整口径、剔除不可控因素并通过审批后才能进入正式评价。</div></div><div class="card panel"><h3 style="margin-top:0">奖惩机制建议：四步审核</h3><div class="timeline"><div><strong>01 · 提取事实证据</strong><div class="muted">计划版本、会议决议、交付物、预警及关闭记录</div></div><div><strong>02 · 责任归因与免责核查</strong><div class="muted">外部政策、政府审批、不可抗力、其他部门前置条件及授权不足</div></div><div><strong>03 · 评价建议与复核</strong><div class="muted">经部门负责人、PMO和HR按制度审核，保留说明</div></div><div><strong>04 · 结果确认与申诉</strong><div class="muted">允许补证、复核与申诉；依法依规实施</div></div></div><div class="warning-box">劳动报酬、绩效奖金和纪律处理应依据有效制度、劳动合同及适用法律执行。自动规则只做提示，不能自动做处罚决定。</div></div></div><div class="section card panel"><div class="section-head"><h3>建议制度清单</h3></div><div class="pillgroup">${["计划管理办法", "会议分级与决策授权", "重大风险升级办法", "项目基线变更管理", "成果交付与验收", "跨部门问题协调", "组织绩效评价办法", "奖惩与申诉机制", "档案和权限管理"].map((x) => `<span class="pill">${x}</span>`).join("")}</div></div>`;
+}
+function settings() {
+  return `${intro("系统配置、数据导出与实施边界", "演示版支持创建项目、修改节点、会议决议审批、风险登记与浏览器本地保存。正式上线仍需数据库、身份体系、消息推送和审计日志。")}<div class="layout3"><div class="card panel"><h3>项目模板</h3><p class="muted" style="line-height:1.75">已加载原始模板：${TEMPLATE.nodes.length}项节点（30项一级、10项关键、65项二级）及${TEMPLATE.meetings.length}项优化会议。</p><button class="btn primary" data-action="new-project">＋ 从标准模板创建项目</button></div><div class="card panel"><h3>本地数据导出</h3><p class="muted" style="line-height:1.75">下载完整JSON，包含项目、节点状态、会议、任务、审批及风险。也可分别导出节点台账和决议任务CSV，便于核对应计划。</p><div class="buttons"><button class="btn primary" data-action="export-json">导出JSON</button><button class="btn" data-action="export-nodes-csv">节点CSV</button><button class="btn" data-action="export-csv">任务CSV</button></div></div><div class="card panel"><h3>导入和重置</h3><p class="muted" style="line-height:1.75">可恢复此前导出的JSON。重置将清除当前浏览器内的演示记录。</p><input type="file" id="importJson" accept=".json,application/json" style="max-width:100%;font-size:11px"/><div style="margin-top:11px"><button class="btn danger" data-action="reset">重置演示数据</button></div></div></div><div class="section card panel"><div class="section-head"><h3>最近操作记录</h3></div>${
+    state.logs.length
+      ? state.logs
+          .slice(0, 18)
+          .map(
+            (x) =>
+              `<div class="listline"><div class="rowlinks"><strong>${e(x.action)}</strong><span class="muted small">${e(x.time)} · ${e(x.role)}</span></div><span class="muted">${e(x.detail)}</span></div>`,
+          )
+          .join("")
+      : '<div class="empty">暂无人工操作记录；可在计划、会议和风险模块操作后查看。</div>'
+  }</div><div class="section card panel"><div class="section-head"><h3>V1.2 · 功能修订与测试指引</h3></div><div class="pillgroup">${["风险以原基线判断", "独立操作人审批防自批", "节点/任务/风险两阶段验收", "基线调整记录历史版本", "导入校验更严格", "支持会议关联计划节点", "继承旧版本本地存档", "窄屏带文字导航与轨道/表格适配"].map(x=>`<span class="pill">${x}</span>`).join("")}</div><div class="help">测试闭环：① 张项目提交节点验收、会议决议或基线变更；② 切换李运营或王总批准；③ 查看任务和基线历史；④ 导出 JSON 后尝试导入备份。演示身份可任意切换，因此这仍不是生产级权限管理。</div></div><div class="section warning-box">注意：此文件在浏览器里可离线运行，但不是部署在公司网络上的管理平台。没有真实用户认证、数据库事务、日志防篡改、消息定时器、权限隔离和系统集成。不建议导入真实员工隐私、合同或商业敏感材料。</div>`;
+}
+function notify(s) {
+  $("#toast-root").innerHTML = `<div class="toast">${e(s)}</div>`;
+  setTimeout(() => {
+    let r = $("#toast-root");
+    if (r) r.innerHTML = "";
+  }, 3000);
+}
+function modal(title, body, onSave, opts = {}) {
+  let root = $("#modal-root");
+  root.innerHTML = `<div class="modalBackdrop"><div class="modal" role="dialog" aria-modal="true"><div class="mh"><h3>${e(title)}</h3><button class="btn small" data-action="close-modal">✕</button></div><form id="theForm"><div class="mb">${body}</div><div class="foot"><button class="btn" type="button" data-action="close-modal">取消</button><button class="btn primary" type="submit">${e(opts.ok || "保存")}</button></div></form></div></div>`;
+  translateUI(root);
+  $("#theForm").onsubmit = (ev) => {
+    ev.preventDefault();
+    let v = Object.fromEntries(new FormData(ev.currentTarget).entries());
+    const before=JSON.parse(JSON.stringify(state));if (onSave(v) !== false) {
+      if(!save()){state=before;root.innerHTML="";render();return;}root.innerHTML = "";render();
+    }
+  };
+}
+function frm(label, name, value = "", type = "text", required = true) {
+  return `<div class="formrow"><label>${e(label)}</label><input name="${e(name)}" type="${type}" ${required ? "required" : ""} value="${e(value)}" /></div>`;
+}
+function textArea(label, name, value = "", required = true) {
+  return `<div class="formrow"><label>${e(label)}</label><textarea name="${e(name)}" ${required ? "required" : ""}>${e(value)}</textarea></div>`;
+}
+function sel(label, name, items, value) {
+  return `<div class="formrow"><label>${e(label)}</label><select name="${e(name)}">${items
+    .map((x) => {
+      const val = Array.isArray(x) ? x[0] : x;
+      const lab = Array.isArray(x) ? x[1] : x;
+      return `<option value="${e(val)}" ${val === value ? "selected" : ""}>${e(lab)}</option>`;
+    })
+    .join("")}</select></div>`;
+}
+function grant() {
+  return ["PMO负责人", "集团领导"].includes(currentRole);
+}
+function action(name, id, ds = {}) {
+  let n, t, m, r;
+  switch (name) {
+    case 'lang': language=language==='zh'?'en':'zh';render();return;
+    case 'demo-start': if(!demoOriginal){demoOriginal=state;state=makeDemo();demoStep=0;currentRole=actor().role;}setView('case');return;
+    case 'demo-exit': if(demoOriginal){state=demoOriginal;demoOriginal=null;currentRole=actor().role;setView('dashboard')}return;
+    case 'demo-next': if(demoOriginal)advanceDemo();return;
+    case 'edit-deps': {const n=nodes().find(x=>x.id===id);if(!n)return;return modal('前置依赖 · '+n.name,`<div class="notice">仅支持完成→开始（FS），0天时滞；按日历日估算，不直接改写基线或预测。</div><div class="formrow"><label>前置节点（可多选）</label><select name="pred" id="predSelect" multiple size="8" style="width:100%">${nodes().filter(x=>x.id!==id).map(x=>`<option value="${e(x.id)}" ${(n.predecessors||[]).includes(x.id)?'selected':''}>${e(x.name)}</option>`).join('')}</select></div>`+frm('本节点预计工期（日）','duration',n.durationDays||1,'number'),v=>{const pred=[...$('#predSelect').selectedOptions].map(x=>x.value),duration=Number(v.duration);if(!Number.isInteger(duration)||duration<1||duration>3650){notify('工期必须为1–3650整数');return false}const old=[n.predecessors,n.durationDays];n.predecessors=pred;n.durationDays=duration;try{depAnalysis(nodes())}catch(err){[n.predecessors,n.durationDays]=old;notify(err.message);return false}log('配置依赖',n.name);})}
+    case 'promote-risk': {const source=derivedRisks().find(x=>x.id===id);if(!source)return;return modal('转正式风险 · '+source.title,frm('责任负责人','owner',source.owner)+frm('整改期限','due',plus(now(),3),'date')+textArea('纠偏措施','action',source.action),v=>{if(risks().some(x=>x.autoSource===id&&x.status!=='已关闭'))return false;state.risks.unshift({...source,id:'R'+ ++state.seq,auto:false,autoSource:id,source:source.source+' · 已转正式事件',owner:v.owner,due:v.due,action:v.action,status:'待整改',evidence:'',createdAt:new Date().toISOString()});log('预警转风险',source.title);notify('已建立正式风险事件，源预警保留关联');})}
+    case 'risk-task': {const r=risks().find(x=>x.id===id);if(!r)return;return modal('建立整改任务 · '+r.title,frm('任务名称','name',r.title)+frm('责任人','owner',r.owner)+frm('期限','due',r.due,'date'),v=>{state.tasks.push({id:'T'+ ++state.seq,projectId:r.projectId,riskId:r.id,nodeId:nodes().some(x=>x.id===r.related)?r.related:'',name:v.name,owner:v.owner,due:v.due,status:'待办',evidence:'',priority:'高'});log('风险整改任务',r.title+' → '+v.name);notify('整改任务已关联风险')})}
+
+    case "new-project":
+      return modal(
+        "从全景计划模板创建项目",
+        frm("项目名称", "name", "某住宅开发项目") +
+          frm("项目起始参考日期", "start", now(), "date") +
+          '<div class="help">创建项目会套用105项节点与16项会议；标准阶段间隔仅用于演示，请根据项目实际计划逐项核定。</div>',
+        (v) => {
+          const p = mkProject(v.name, v.start);
+          state.projects.push(p.project);
+          state.nodes.push(...p.nodes);
+          state.meetings.push(...p.meetings);
+          state.selected = p.project.id;
+          log("创建项目", v.name);
+          notify("已创建项目并套用模板");
+        },
+      );
+    case "edit-node":
+      n = state.nodes.find((x) => x.id === id);
+      if (!n) return;
+      return modal(
+        "节点详情 · " + n.name,
+        `<div class="notice">源行：${e(n.templateRow || "项目自建")}｜${e(phaseMap[n.phase])}｜${e(n.lane)}｜${e(n.tier)}<br>要求成果：${e(n.requiredOutput)}<br><strong>当前审批基线：${e(n.baseline)}</strong>｜初始基线：${e(n.originalBaseline || n.baseline)}｜变更次数：${(n.baselineHistory || []).length}（不可在此直接修改）${n.baselineHistory?.length ? `<div style="margin-top:8px;border-top:1px solid #cde1eb;padding-top:8px"><strong>历次批准记录</strong>${n.baselineHistory.map(h=>`<div class="small">${e(h.from)} → ${e(h.to)}｜审批：${e(h.approver)}｜说明：${e(h.reason)}</div>`).join("")}</div>` : ""}</div>` +
+          frm("节点负责人", "owner", n.owner) +
+          frm("当前预测完成日期", "forecast", n.forecast, "date") +
+          sel(
+            "执行状态",
+            "status",
+            ["未开始", "进行中", "待验收", "已完成", "阻塞"],
+            n.status,
+          ) +
+          textArea(
+            "成果证据（提交验收时必填）",
+            "evidence",
+            n.evidence,
+            false,
+          ) +
+          textArea("问题与备注", "blocker", n.blocker, false) +
+          `<div class="help">节点闭环：执行人先提交“待验收”并提供证据，再由另一名 PMO/集团演示操作人复核“已完成”。变更基线保留原始日期与历史记录。${n.submittedBy ? " 提交人："+e(n.submittedBy) : ""}</div><div class="buttons"><button type="button" class="btn small" data-action="base-change" data-id="${e(n.id)}">申请变更计划基线</button></div>`,
+        (v) => {
+          if (["待验收","已完成"].includes(v.status) && !v.evidence.trim()) { notify("必须填写成果证据才能验收"); return false; }
+          if (v.status === "已完成") {
+            if (n.status !== "待验收") { notify("请先提交待验收，由独立操作人复核"); return false; }
+            if (!grant() || !ACTORS.some(x=>x.id===n.submittedBy) || n.submittedBy===actor().id) { notify("节点需要另一位 PMO/集团演示操作人独立复核"); return false; }
+          }
+          if (v.status === "待验收" && n.status !== "待验收") { n.submittedBy=actor().id; n.submittedAt=new Date().toISOString(); }
+          if (v.status === "已完成") { n.reviewedBy=actor().id; n.reviewedAt=new Date().toISOString(); }
+          if (n.status==="已完成" && v.status!=="已完成" && !grant()) {notify("已验收节点的状态调整需要 PMO/集团操作人");return false;}
+          Object.assign(n, {
+            owner: v.owner,
+            forecast: v.forecast,
+            status: v.status,
+            evidence: v.evidence,
+            blocker: v.blocker,
+          });
+          if (v.status === "已完成" && !n.actual) n.actual = now();
+          if (v.status !== "已完成") n.actual = "";
+          log("节点更新", n.name + " → " + v.status);
+          notify("节点已更新");
+        },
+      );
+    case "base-change":
+      n = state.nodes.find((x) => x.id === id);
+      if (!n) return;
+      return modal(
+        "申请调整基线 · " + n.name,
+        `<div class="warning-box">原基线：${e(n.baseline)}；申请只进入审批队列，不能直接改写原有计划。</div>` +
+          frm("拟变更的目标日期", "newbase", n.baseline, "date") +
+          textArea("变更理由及责任边界", "reason", ""),
+        (v) => {
+          if(n.status==="已完成"){notify("已验收节点不可修改基线");return false;}
+          if (v.newbase === n.baseline) { notify("新日期与原基线相同"); return false; }
+          if (state.approvals.some(a=>a.type==="计划基线变更" && a.refId===n.id && a.status==="待审批")) {notify("该节点已有待审批的基线变更");return false;}
+          state.approvals.unshift({
+            id: "AP" + ++state.seq,
+            projectId: project().id,
+            type: "计划基线变更",
+            title: n.name,
+            reason: v.reason,
+            time: new Date().toLocaleString("zh-CN"),
+            status: "待审批",
+            applicantId: actor().id,
+            applicantName: actorName(),
+            refId: n.id,
+            payload: { newbase: v.newbase, oldbase: n.baseline },
+          });
+          log("申请基线变更", n.name + " " + n.baseline + " → " + v.newbase);
+          notify("已提交基线变更审批");
+        },
+      );
+    case "add-node":
+      return modal(
+        "新增项目专属节点",
+        frm("节点名称", "name") +
+          sel(
+            "阶段",
+            "phase",
+            TEMPLATE.phases.map((x) => [x[0], x[0] + " " + x[1]]),
+            "C",
+          ) +
+          sel("专业轨道", "lane", TEMPLATE.lanes, "PMO/运营") +
+          frm("原计划基线日期", "baseline", plus(now(), 14), "date") +
+          frm("节点责任人", "owner", "项目经理") +
+          frm("节点要求成果", "output", "节点验收记录"),
+        (v) => {
+          let x = {
+            id: project().id + "-CUSTOM-" + ++state.seq,
+            projectId: project().id,
+            templateRow: null,
+            phase: v.phase,
+            lane: v.lane,
+            name: v.name,
+            tier: "项目补充",
+            requiredOutput: v.output,
+            owner: v.owner,
+            baseline: v.baseline,originalBaseline:v.baseline,baselineHistory:[],
+            forecast: v.baseline,
+            actual: "",
+            status: "未开始",
+            evidence: "",
+            blocker: "",
+            source: "当前项目新建",
+          };
+          state.nodes.push(x);
+          log("新增节点", x.name);
+          notify("已新增项目节点");
+        },
+      );
+    case "meeting-action":
+      m = state.meetings.find((x) => x.id === id);
+      if (!m) return;
+      if (m.status === "已决策") {
+        notify("该会议已决策。如需补充事项，请在决议任务中跟进或新增任务");
+        return;
+      }
+      if (
+        state.approvals.some(
+          (x) =>
+            x.refId === m.id &&
+            x.type === "会议决议核准" &&
+            x.status === "待审批",
+        )
+      ) {
+        notify("已有待审批的决议，请先完成审批");
+        return;
+      }
+      let x = TEMPLATE.meetings.find((y) => y.id === m.templateId);
+      return modal(
+        "提交会议决议 · " + x.name,
+        `<div class="notice">会议触发条件：${e(x.trigger)}<br>原始输出：${e(x.outputs)}<br>计划关联：${e(x.plan_names || "根据阶段手动关联")}</div>` +
+          frm("任务名称", "taskName", x.name) +
+          textArea("会议决议及具体执行事项", "decision") +
+          frm("执行责任人", "owner", x.owner) +
+          frm("任务完成期限", "due", plus(now(), 7), "date") +
+          sel("关联计划节点（可选）", "nodeId", [["","暂不关联"],...nodes().filter(n=>x.plan_rows?.includes(n.templateRow)).map(n=>[n.id,n.name])], "") +
+          textArea(
+            "会议纪要/审批资料索引",
+            "evidence",
+            "演示：纪要与决议资料待上传",
+            false,
+          ),
+        (v) => {
+          state.approvals.unshift({
+            id: "AP" + ++state.seq,
+            projectId: project().id,
+            type: "会议决议核准",
+            title: x.name,
+            reason: v.decision,
+            time: new Date().toLocaleString("zh-CN"),
+            status: "待审批",
+            applicantId: actor().id,
+            applicantName: actorName(),
+            refId: m.id,
+            payload: {
+              taskName: v.taskName || x.name,
+              decision: v.decision,
+              owner: v.owner,
+              due: v.due,
+              nodeId: v.nodeId || "",
+              evidence: v.evidence,
+            },
+          });
+          m.status = "纪要待复核";
+          log("提交会议决议", x.name);
+          notify("决议已提交复核，核准后生成任务");
+        },
+      );
+    case "approve": {
+      if (!grant()) {
+        notify("演示角色权限不足：请切换PMO负责人或集团领导");
+        return;
+      }
+      let a = state.approvals.find((x) => x.id === id);
+      if (!a || a.status !== "待审批") return;
+      if (a.projectId !== project().id) {notify("审批与当前项目不符");return;}
+      if (a.applicantId && a.applicantId === actor().id) {notify("不能审批自己发起的事项，请切换另一位有权演示操作人");return;}
+      if(!ACTORS.some(x=>x.id===a.applicantId)){notify("申请人缺失，不允许审批");return;}
+      if(a.type==="计划基线变更"){const target=nodes().find(x=>x.id===a.refId);if(!target||target.baseline!==a.payload?.oldbase||!validDate(a.payload?.newbase)||target.status==="已完成"){notify("基线已变化、目标无效或已验收；请重新申请");return;}}
+      if(a.type==="会议决议核准"&&!meetings().some(x=>x.id===a.refId&&x.status==="纪要待复核")){notify("会议审批关联失效");return;}
+      a.status = "已批准";
+      a.approvedBy = actorName();
+      a.approvedAt = new Date().toISOString();
+      if (a.type === "计划基线变更") {
+        n = state.nodes.find((x) => x.id === a.refId);
+        if (n) {
+          n.originalBaseline ||= n.baseline;
+          n.baselineHistory ||= [];
+          n.baselineHistory.push({from:n.baseline,to:a.payload.newbase,reason:a.reason,applicant:a.applicantName || "旧版数据",approver:actorName(),at:new Date().toISOString(),approvalId:a.id});
+          n.baseline = a.payload.newbase;
+          // Do not silently overwrite the operational forecast: preserve the user's latest expectation.
+          // Forecast is independent; never synchronize it on approval.
+        }
+      }
+      if (a.type === "会议决议核准") {
+        m = state.meetings.find((x) => x.id === a.refId);
+        if (m) {
+          m.status = "已决策";
+          m.decision = a.payload.decision;
+          state.tasks.push({
+            id: "T" + ++state.seq,
+            projectId: m.projectId,
+            meetingId: m.id,
+            name: a.payload.taskName || a.payload.decision,
+            owner: a.payload.owner,
+             due: a.payload.due,
+             nodeId: a.payload.nodeId || "",
+             status: "待办",
+            evidence: a.payload.evidence,
+            priority: "中",
+          });
+        }
+      }
+      log("审批通过", a.type + " · " + a.title);
+      notify("已批准，关联数据同步更新");
+      save();
+      render();
+      return;
+    }
+    case "reject": {
+      if (!grant()) {
+        notify("演示角色权限不足");
+        return;
+      }
+      let a = state.approvals.find((x) => x.id === id);
+      if (!a || a.status !== "待审批") return;
+      if (a.projectId !== project().id) {notify("审批与当前项目不符");return;}
+      if (a.applicantId && a.applicantId === actor().id) {notify("不能审核自己发起的事项");return;}
+      if(!ACTORS.some(x=>x.id===a.applicantId)){notify("申请人缺失，不允许审批");return;}
+      a.status = "已驳回";
+      a.approvedBy = actorName();
+      a.approvedAt = new Date().toISOString();
+      if (a.type === "会议决议核准") {
+        m = state.meetings.find((x) => x.id === a.refId);
+        if (m && m.status === "纪要待复核") m.status = "待召开";
+      }
+      log("审批驳回", a.type + " · " + a.title);
+      notify(a.type === "会议决议核准" ? "已驳回，会议已恢复为待召开" : "已驳回");
+      save();
+      render();
+      return;
+    }
+    case "edit-task":
+      t = state.tasks.find((x) => x.id === id);
+      if (!t) return;
+      return modal(
+        "处理决议任务 · " + t.name,
+        `<div class="notice">会议关联：${e(t.meetingId)}｜期限：${e(t.due)}<br>完成必须提交证据，经负责人复核后才能关闭。</div>` +
+          frm("任务负责人", "owner", t.owner) +
+          sel(
+            "执行状态",
+            "status",
+            ["待办", "进行中", "待复核", "已完成", "阻塞"],
+            t.status,
+          ) +
+          textArea("成果与证明资料", "evidence", t.evidence, false) + `<div class="help">提交人选择“待复核”并提供成果索引，另一位有权演示操作人复核后才能关闭。${t.submittedBy?"提交人："+e(t.submittedBy):""}</div>`,
+        (v) => {
+          if (["待复核", "已完成"].includes(v.status) && !v.evidence.trim()) {
+            notify("必须填写成果证据才能提交验收");
+            return false;
+          }
+          if (v.status === "待复核" && t.status!=="待复核") { t.submittedBy=actor().id; t.submittedAt=new Date().toISOString(); }
+          if (v.status === "已完成") {
+            if (t.status!=="待复核") {notify("请先提交待复核，不能直接关闭任务");return false;}
+            if (!grant() || !ACTORS.some(x=>x.id===t.submittedBy) || t.submittedBy===actor().id) {notify("任务需要另一位 PMO/集团演示操作人复核");return false;}
+            t.reviewedBy=actor().id; t.reviewedAt=new Date().toISOString();
+          }
+          if(t.status==="已完成" && v.status!=="已完成" && !grant()){notify("已关闭任务仅允许 PMO/集团调整");return false;}
+          Object.assign(t, {
+            owner: v.owner,
+            status: v.status,
+            evidence: v.evidence,
+          });
+          log("任务处理", t.name + " → " + v.status);
+          notify("任务已更新");
+        },
+      );
+    case "add-risk":
+      return modal(
+        "上报风险（人工）",
+        frm("风险标题", "title") +
+          sel("风险等级", "level", ["低", "中", "高"], "中") +
+          frm("责任负责人", "owner", "项目经理") +
+          textArea("风险原因与拟采取措施", "action") +
+          frm("整改期限", "due", plus(now(), 5), "date"),
+        (v) => {
+          state.risks.unshift({
+            id: "R" + ++state.seq,
+            projectId: project().id,
+            title: v.title,
+            level: v.level,
+            owner: v.owner,
+            source: "人工上报",
+            related: "",
+            status: "待整改",
+            action: v.action,
+            due: v.due,
+            evidence: "",
+          });
+          log("风险上报", v.title);
+          notify("已登记风险");
+        },
+      );
+    case "edit-risk":
+      r = state.risks.find((x) => x.id === id);
+      if (!r) return;
+      return modal(
+        "风险整改 · " + r.title,
+        `<div class="warning-box">风险等级：${e(r.level)}｜来源：${e(r.source)}｜期限：${e(r.due)}<br>关联整改任务：${tasks().filter(t=>t.riskId===r.id).map(t=>e(t.name)+" / "+e(t.status)).join("；")||"未建立"}</div>` +
+          sel(
+            "风险状态",
+            "status",
+            ["待整改", "处理中", "待复核", "已关闭"],
+            r.status,
+          ) +
+          textArea("整改措施", "action", r.action) +
+          textArea("复核/关闭证据", "evidence", r.evidence, false) + `<div class="help">风险整改 → 提交待复核 → 由不同的 PMO/集团操作人验收关闭。演示身份不等于真实授权。</div>`,
+        (v) => {
+          if (v.status === "已关闭" && !v.evidence.trim()) {
+            notify("风险关闭必须填写验证证据");
+            return false;
+          }
+          if(v.status==="待复核"&&!v.evidence.trim()){notify("提交复核必须提供证据");return false;}
+          if(v.status==="待复核" && r.status!=="待复核") {r.submittedBy=actor().id; r.submittedAt=new Date().toISOString();}
+          if (v.status === "已关闭") {
+            if(tasks().some(t=>t.riskId===r.id&&t.status!=="已完成")){notify("关联整改任务尚未独立验收，不能关闭风险");return false;}
+            if(r.status!=="待复核") {notify("风险整改须先提交待复核");return false;}
+            if (!grant() || !ACTORS.some(x=>x.id===r.submittedBy) || r.submittedBy===actor().id) {notify("风险需要另一位 PMO/集团演示操作人独立复核");return false;}
+            r.reviewedBy=actor().id; r.reviewedAt=new Date().toISOString();
+          }
+          if(r.status==="已关闭" && v.status!=="已关闭" && !grant()){notify("重开已关闭风险需要 PMO/集团角色");return false;}
+          Object.assign(r, {
+            status: v.status,
+            action: v.action,
+            evidence: v.evidence,
+          });
+          log("风险处置", r.title + " → " + v.status);
+          notify("风险已更新");
+        },
+      );
+    case "clear-task-focus":
+      taskFocus=""; render(); return;
+    case "goto-related": {
+      if (state.nodes.some(x=>x.id===id && x.projectId===project().id)) {
+        const target = state.nodes.find((x) => x.id === id);
+        setView("plan");
+        search = target ? target.name : id;
+        phaseFilter = target ? target.phase : "";
+        notify("已定位到计划节点：" + (target ? target.name : id));
+        render();
+      } else {
+        setView("task");
+        taskFocus = id || "";
+        render();
+        notify("已定位到对应决议任务");
+      }
+      return;
+    }
+    case "open-lane": {
+      setView("plan");
+      phaseFilter = ds.phase || "";
+      laneFilter = ds.lane || "";
+      search = "";
+      notify("已筛选该专业在本阶段的节点");
+      render();
+      return;
+    }
+    case "export-json":
+      return download(
+        JSON.stringify(
+          { ...state, exportedAt: new Date().toISOString() },
+          null,
+          2,
+        ),
+        demoOriginal?"PMO_ISOLATED_DEMO.json":"PMO_Project_Data_Backup.json",
+        "application/json",
+      );
+    case "export-csv": {
+      const lines = [
+        ["项目", "任务编号", "决议事项", "责任人", "期限", "状态", "成果证据"],
+        ...tasks().map((t) => [
+          project().name,
+          t.id,
+          t.name,
+          t.owner,
+          t.due,
+          t.status,
+          t.evidence,
+        ]),
+      ];
+      return download(
+        "\ufeff" +
+          lines
+            .map((x) =>
+              x
+                .map((s) => { const v=String(s??""); return '"'+(/^[\s]*[=+@\-]/.test(v)?"'":"")+v.replace(/"/g,'""')+'"'; })
+                .join(","),
+            )
+            .join("\n"),
+        "PMO_decision_tasks.csv",
+        "text/csv;charset=utf-8",
+      );
+    }
+    case "export-nodes-csv": {
+      const phaseName = (code) => phaseMap[code] || code;
+      const lines = [
+        [
+          "项目",
+          "节点编号",
+          "名称",
+          "阶段",
+          "专业",
+          "层级",
+          "负责人",
+          "计划基线",
+          "预测完成",
+          "实际完成",
+          "状态",
+          "成果证据",
+          "来源行",
+        ],
+        ...nodes().map((n) => [
+          project().name,
+          n.id,
+          n.name,
+          phaseName(n.phase),
+          n.lane,
+          n.tier,
+          n.owner,
+          n.baseline,
+          n.forecast,
+          n.actual,
+          n.status,
+          n.evidence,
+          n.templateRow || n.source || "",
+        ]),
+      ];
+      return download(
+        "\ufeff" +
+          lines
+            .map((x) =>
+              x
+                .map((s) => { const v=String(s??""); return '"'+(/^[\s]*[=+@\-]/.test(v)?"'":"")+v.replace(/"/g,'""')+'"'; })
+                .join(","),
+            )
+            .join("\n"),
+        "PMO_plan_nodes.csv",
+        "text/csv;charset=utf-8",
+      );
+    }
+    case "reset":
+      if(demoOriginal){state=makeDemo();demoStep=0;currentRole=actor().role;render();return;}
+      if (confirm("确定清空当前浏览器中的演示记录，并恢复初始示范数据？")) {
+        state = seed();
+        save();
+        render();
+        notify("已重置演示数据");
+      }
+      return;
+    case "close-modal":
+      $("#modal-root").innerHTML = "";
+      return;
+    case "toggle-nav": {
+      const app = $("#app");
+      const open = app.classList.toggle("nav-open");
+      const btn = document.querySelector(".nav-toggle");
+      if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+      return;
+    }
+    case "close-nav": {
+      $("#app")?.classList.remove("nav-open");
+      document.querySelector(".nav-toggle")?.setAttribute("aria-expanded", "false");
+      return;
+    }
+    case "rail-phase":
+      railPhase = id || "A";
+      render();
+      return;
+    case "stage":
+      phaseFilter = id;
+      setView("plan");
+      phaseFilter = id;
+      render();
+      return;
+  }
+}
+function download(content, name, type) {
+  let blob = new Blob([content], { type });
+  let u = URL.createObjectURL(blob),
+    a = document.createElement("a");
+  a.href = u;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 500);
+  notify("已生成文件下载");
+}
+document.body.addEventListener("click", (ev) => {
+  let nav = ev.target.closest("[data-nav]");
+  if (nav) {
+    ev.preventDefault();
+    setView(nav.dataset.nav);
+    return;
+  }
+  let act = ev.target.closest("[data-action]");
+  if (act) {
+    ev.preventDefault();
+    action(act.dataset.action, act.dataset.id, act.dataset);
+  }
+});
+document.body.addEventListener("change", (ev) => {
+  let el = ev.target;
+  if (el.id === "projectSelect") {
+    state.selected = el.value;
+    save();
+    render();
+  }
+  if (el.id === "roleSel") {
+    state.actorId = ACTORS.some(x=>x.id===el.value) ? el.value : "ops";
+    currentRole = actor().role;
+    state.role = currentRole;
+    save();
+    render();
+  }
+  if (el.id === "importJson" && el.files?.[0]) {
+    if(demoOriginal){notify("隔离案例不允许导入真实数据");el.value="";return;}
+    if (el.files[0].size > 5 * 1024 * 1024) { alert("备份超过5MB，请检查文件"); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        let j = validateImport(JSON.parse(String(reader.result).replace(/^\uFEFF/,"")));
+        if (!confirm("将覆盖当前浏览器中的全部数据。建议先导出 JSON 备份。是否继续？")) return;
+        const old=state;state = j;
+        if(!save()){state=old;return;}
+        currentRole = actor().role;
+        render();
+        notify("已成功导入数据");
+      } catch (x) {
+        alert("导入失败：" + x.message);
+      } finally {el.value="";}
+    };
+    reader.readAsText(el.files[0], "UTF-8");
+  }
+});
+document.body.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape") {
+    if ($("#modal-root")?.innerHTML) $("#modal-root").innerHTML = "";
+    $("#app")?.classList.remove("nav-open");
+    document.querySelector(".nav-toggle")?.setAttribute("aria-expanded", "false");
+  }
+});
+document.body.addEventListener("click", (ev) => {
+  if (ev.target.classList.contains("modalBackdrop"))
+    $("#modal-root").innerHTML = "";
+});
+function applyFilters() {
+  search = $("#findNode")?.value.trim() || "";
+  phaseFilter = $("#phaseFilter")?.value || "";
+  laneFilter = $("#laneFilter")?.value || "";
+  statusFilter = $("#statusFilter")?.value || "";
+  render();
+}
+document.body.addEventListener("click", (ev) => {
+  if (ev.target.closest('[data-action="apply-filter"]')) {
+    ev.preventDefault();
+    applyFilters();
+  }
+});
+document.body.addEventListener("keydown", (ev) => {
+  if (ev.key === "Enter" && ev.target.id === "findNode") {
+    ev.preventDefault();
+    applyFilters();
+  }
+});
+render();
+
+</script>
+</body>
+</html>
