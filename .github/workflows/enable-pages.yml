@@ -25,8 +25,8 @@ jobs:
             -d "$payload" \
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages")
           echo "POST ${code}"
-          cat /tmp/pages.json
-          echo
+          echo "token_len=${#GH_TOKEN}"
+          CODE="$code" BODY_FILE=/tmp/pages.json python3 -c 'import os,pathlib; body=pathlib.Path(os.environ["BODY_FILE"]).read_text(errors="replace").replace("%","%25").replace("\r","%0D").replace("\n","%0A")[:800]; print("::error::POST "+os.environ["CODE"]+" "+body)'
           if [ "$code" = "200" ] || [ "$code" = "201" ]; then
             exit 0
           fi
@@ -39,8 +39,7 @@ jobs:
             -d "$payload" \
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages")
           echo "PUT ${code2}"
-          cat /tmp/pages-put.json
-          echo
+          CODE="$code2" BODY_FILE=/tmp/pages-put.json python3 -c 'import os,pathlib; body=pathlib.Path(os.environ["BODY_FILE"]).read_text(errors="replace").replace("%","%25").replace("\r","%0D").replace("\n","%0A")[:800]; print("::error::PUT "+os.environ["CODE"]+" "+body)'
           if [ "$code2" = "200" ] || [ "$code2" = "201" ]; then
             exit 0
           fi
